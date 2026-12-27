@@ -251,6 +251,33 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 @media(max-width:850px){.arcade-grid{grid-template-columns:minmax(0,1fr)}.selector{order:2}.cabinet{order:1}.game-list{grid-template-columns:1fr 1fr}.game-option{border-right:1px solid rgba(75,97,143,.25)}.game-option:nth-child(even){border-right:0}.game-option:nth-last-child(-n+2){border-bottom:0}}
 @media(max-width:570px){.arcade-page{padding:12px 10px 35px}.arcade-hero{margin-bottom:14px;padding:8px 0 12px}.arcade-hero h1{font-size:25px;letter-spacing:.1em}.arcade-hero p:last-child{font-size:14px}.cabinet{padding:10px;border-radius:14px}.machine-top{font-size:6px}.marquee{padding:11px 5px}.marquee h2{font-size:21px}.marquee p,.marquee .marquee-kicker{font-size:6px}.bezel{padding:5px}.screen-hud{font-size:6px;padding:6px}.screen-overlay{padding:22px 12px}.screen-overlay p.copy{font-size:11px}.screen-overlay .start{font-size:8px!important;padding:10px 9px}.control-deck{flex-wrap:wrap;gap:10px;padding:12px 4px}.joystick-art{flex-basis:48px;height:48px}.joystick-art:before{left:18px;top:7px;height:24px}.joystick-art:after{left:13px;top:2px;width:21px;height:17px}.controls-copy{font-size:10px;min-width:145px}.controls-copy strong{font-size:6px}.deck-buttons{width:100%;justify-content:stretch}.deck-btn{flex:1;font-size:7px;padding:7px 4px}.machine-bottom{font-size:5.5px;gap:4px}.selector-head{padding:16px}.game-list{grid-template-columns:1fr}.game-option{border-right:0!important;border-bottom:1px solid rgba(75,97,143,.28)!important;padding:13px}.game-option:last-child{border-bottom:0!important}.game-instructions{grid-template-columns:1fr;margin-top:14px}.touch-pad{display:grid}.game-disclaimer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){body.arcade:after{animation:none!important}.game-option,.deck-btn{transition:none!important}}
+
+/* Owner 27 Dec 2026: selector is a horizontal carousel ABOVE the preview/cabinet, never a list under it. */
+.arcade-grid{grid-template-columns:minmax(0,1fr)!important}
+.selector{order:-1!important}
+.cabinet{order:1!important}
+.selector-head{padding:12px 16px 8px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.selector-head h2{font-size:18px}.selector-head p{margin-left:auto}
+.game-carousel{display:flex;align-items:stretch;gap:8px;padding:10px}
+.game-list{display:flex!important;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;flex:1;padding:2px 2px 10px;scrollbar-width:thin}
+.game-option{flex:0 0 min(72vw,250px);scroll-snap-align:start;border:1px solid rgba(75,97,143,.45)!important;border-radius:12px;background:rgba(10,16,36,.65)}
+.game-option[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--cy)}
+.carousel-arrow{flex:0 0 44px;border:1px solid var(--cy);border-radius:12px;background:#10172b;color:var(--cy);font-size:24px;cursor:pointer}
+.selector-load{display:flex;gap:12px;align-items:center}.selector-load .load-game{width:auto;flex:1}
+#quiz-panel{position:absolute;inset:0;z-index:6;overflow:auto;background:linear-gradient(160deg,#101736,#070a18);color:#eaf2ff;padding:18px;text-align:left}
+#quiz-panel[hidden]{display:none!important}
+.cabinet.quiz-mode .screen-wrap{aspect-ratio:auto;min-height:560px}
+#quiz-panel h3{font:700 clamp(20px,4vw,30px)/1.2 Barlow,Arial,sans-serif;margin:4px 0 8px;color:#fff}
+#quiz-panel .qmeta{color:var(--yl);font:400 8px/1.8 var(--px);letter-spacing:.12em}
+#quiz-panel .qprog{height:8px;background:#26304e;border-radius:99px;overflow:hidden;margin:10px 0 16px}#quiz-panel .qprog i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--mg))}
+#quiz-panel .qopt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 14px;border:1px solid #3a4c73;border-radius:12px;background:rgba(0,240,255,.06);color:#eaf2ff;cursor:pointer;font-size:15px}
+#quiz-panel .qopt:hover,#quiz-panel .qopt:focus-visible{border-color:var(--yl);background:rgba(255,233,74,.12)}
+#quiz-panel .qresult{border:2px solid var(--yl);border-radius:16px;padding:18px;background:rgba(255,61,219,.08);text-align:center}
+#quiz-panel .qresult strong{display:block;font-size:clamp(24px,5vw,38px);margin:6px 0}
+#quiz-panel .qbtn{margin:8px 6px 0 0;padding:11px 14px;border:1px solid var(--cy);border-radius:10px;background:#10172b;color:var(--cy);cursor:pointer;font-weight:700}
+#quiz-panel details{border:1px solid #2c3a5e;border-radius:10px;padding:10px 12px;margin:8px 0;background:rgba(255,255,255,.03)}
+#quiz-panel summary{cursor:pointer;font-weight:700}
+@media(max-width:570px){.game-list{grid-template-columns:none}.game-option{flex-basis:78vw}.selector-load{flex-wrap:wrap}.cabinet.quiz-mode .screen-wrap{min-height:600px}}
 </style>
 <script src="https://followers.bucklerfamily.estate/follow.js" data-src="apex/cyberspace/" data-mode="block" defer></script></head>
 <body class="arcade">
@@ -280,23 +307,24 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 <canvas id="game-canvas" width="640" height="360" aria-label="Playable neon grid arcade game">Your browser does not support the game canvas.</canvas>
 <div class="screen-hud" aria-live="polite"><span id="hud-game">FARM ATTACK</span><span id="hud-score">SCORE 000000</span><span id="hud-time">TIME 75</span></div>
 <div class="screen-overlay" id="screen-overlay"><p class="screen-label">READY PLAYER ONE</p><h3 id="overlay-title">FARM ATTACK</h3><p class="copy" id="overlay-copy">Route the notice crew through the property. Collect a family marker, then escort it to the exit portal.</p><button class="start" id="btn-start" type="button">PRESS START</button></div>
-</div></div>
+<div id="quiz-panel" hidden aria-live="polite"></div></div></div>
 <div class="control-deck"><div class="joystick-art" aria-hidden="true"></div><div class="controls-copy"><strong>CONTROLS / PLAYER 1</strong>ARROWS or WASD to move · SPACE for a shield · P to pause</div><div class="deck-buttons"><button class="deck-btn" id="btn-pause" type="button">PAUSE</button><button class="deck-btn" id="music-toggle" type="button" aria-pressed="true">♫ MUSIC ON · TAP</button></div></div>
 <div class="touch-pad" aria-label="Touch movement controls"><button type="button" data-dir="up" aria-label="Move up">▲</button><button type="button" data-dir="left" aria-label="Move left">◀</button><button type="button" data-dir="down" aria-label="Move down">▼</button><button type="button" data-dir="right" aria-label="Move right">▶</button></div>
 <div class="machine-bottom"><span>ARCADE OS 87</span><span id="machine-status">READY / SELECT GAME</span><span>FREE PLAY</span></div>
 </section>
 <aside class="selector" id="game-select" aria-label="Game selector">
-<div class="selector-head"><p class="kicker">GAME SELECT / 01—04</p><h2>Choose your game</h2><p>Select a title, then load it into the cabinet.</p></div>
-<div class="game-list" role="group" aria-label="Available games">
+<div class="selector-head"><p class="kicker">GAME SELECT / 01—05</p><h2>Choose your game</h2><p>Select a title, then load it into the cabinet.</p></div>
+<div class="game-carousel"><button type="button" class="carousel-arrow" data-carousel="-1" aria-label="Previous games">&#8249;</button><div class="game-list" role="group" aria-label="Available games">
 <button class="game-option" type="button" data-game-select="farm-attack" aria-pressed="true"><span class="game-index">01</span><span class="game-copy"><strong>FARM ATTACK</strong><small>EVICTION RUN / ACTION</small><em>Route the notice crew through the house. Collect a family marker and escort it to the exit portal.</em></span><span aria-hidden="true">▶</span></button>
 <button class="game-option" type="button" data-game-select="hold-house" aria-pressed="false"><span class="game-index">02</span><span class="game-copy"><strong>HOLD THE HOUSE</strong><small>DEFENCE / SURVIVAL</small><em>Collect the records, protect the door, and dodge incoming notices.</em></span><span aria-hidden="true">▶</span></button>
 <button class="game-option" type="button" data-game-select="registry-rush" aria-pressed="false"><span class="game-index">03</span><span class="game-copy"><strong>REGISTRY RUSH</strong><small>COLLECTION / SPEED</small><em>Race across the archive grid and gather file fragments before time runs out.</em></span><span aria-hidden="true">▶</span></button>
 <button class="game-option" type="button" data-game-select="courtroom-87" aria-pressed="false"><span class="game-index">04</span><span class="game-copy"><strong>COURTROOM 87</strong><small>DEADLINE DODGER / ARCADE</small><em>Collect appeal points, evade deadline pulses, and chase a new high score.</em></span><span aria-hidden="true">▶</span></button>
-</div>
+<button class="game-option" type="button" data-game-select="daily-quiz" aria-pressed="false"><span class="game-index">05</span><span class="game-copy"><strong>DAILY PERSONALITY QUIZ</strong><small>NEW EACH MORNING / 6 QUESTIONS</small><em>A fresh playful quiz every day — the next one unlocks the morning after you finish this one. Archive and retakes included.</em></span><span aria-hidden="true">▶</span></button>
+</div><button type="button" class="carousel-arrow" data-carousel="1" aria-label="Next games">&#8250;</button></div>
 <div class="selector-load"><span class="load-label">LOADED PROFILE</span><output id="loaded-profile">EVICTION RUN / ACTION</output><button class="load-game" id="load-game" type="button">LOAD SELECTED GAME ↗</button></div>
 </aside>
 </div>
-<section class="game-instructions" id="how-to-play" aria-label="How to play"><div class="instruction"><h2>01 / MOVE</h2><p>Use the arrow keys or W, A, S, D. On phones, use the directional pad beneath the cabinet.</p></div><div class="instruction"><h2>02 / ACTION</h2><p>In Farm Attack, collect each family marker and carry it to the glowing EXIT zone. In the other games, collect the glowing records and avoid the moving hazards.</p></div></section>
+<section class="game-instructions" id="how-to-play" aria-label="How to play"><div class="instruction"><h2>01 / MOVE</h2><p>Use the arrow keys or W, A, S, D. On phones, use the directional pad beneath the cabinet.</p></div><div class="instruction"><h2>02 / ACTION</h2><p>In Farm Attack, collect each family marker and carry it to the glowing EXIT zone. In the other games, collect the glowing records and avoid the moving hazards. The Daily Personality Quiz is tap-to-answer, with your archive and retakes kept on this device.</p></div></section>
 <p class="game-disclaimer">Original browser mini-games inspired by themes in the BP v Buckler dispute. The gameplay is fictionalised and does not represent findings about the legal case. No ROMs or downloads required.</p>
 </main>
 <footer class="foot"><p class="px">THANKS FOR PLAYING</p><p>CEDWYN·NET ARCADE SYSTEM / FREE PLAY</p><p style="font-size:11px">Music is an original synthesised loop. A browser may require a tap before it allows playback.</p></footer>
@@ -451,5 +479,112 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
   chooseGame(selected);musicLabel();startMusic();requestAnimationFrame(frame);
 })();</script>
 <script>(function(){var d=document.querySelector(".drawer");if(!d)return;Array.prototype.forEach.call(d.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener("click",function(){d.classList.remove("on");var b=document.getElementById("menu-btn");if(b)b.setAttribute("aria-expanded","false");});});})();</script>
+
+<script>
+(function(){
+"use strict";
+var panel=document.getElementById('quiz-panel'); if(!panel) return;
+var cabinet=document.querySelector('.cabinet');var grid=document.querySelector('.arcade-grid'),sel=document.getElementById('game-select');if(grid&&sel&&cabinet)grid.insertBefore(sel,cabinet); /* carousel above preview */
+var THEMES=[
+["Which Arcade Cabinet Are You?","cabinet"],["What Kind of Explorer Are You?","explorer"],["Which Great House Room Are You?","room"],
+["What Is Your Quest Style?","quest"],["Which Season Runs Your Brain?","season"],["What Kind of Teammate Are You?","team"],
+["Which Map Are You?","map"],["What Is Your Superpower at Parties?","party"],["Which Tool in the Shed Are You?","shed"],
+["What Kind of Traveller Are You?","travel"],["Which Weather Are You?","weather"],["What Is Your Museum Energy?","museum"],
+["Which Board Game Piece Are You?","board"],["What Kind of Gardener Are You?","garden"],["Which Lighthouse Are You?","lighthouse"],
+["What Is Your Workshop Style?","workshop"],["Which Train Journey Are You?","train"],["What Kind of Storyteller Are You?","story"],
+["Which Castle Role Are You?","castle"],["What Is Your Picnic Personality?","picnic"],["Which Star Are You?","star"]];
+var TRAITS=[["The Bold Explorer","You head for the interesting door first and read the sign on the way through. Screenshot this: courage, with snacks."],
+["The Master Builder","You see the finished thing while everyone else is still arguing about the foundations. Quietly unstoppable."],
+["The Keeper of Records","Nothing gets past you. If it happened, you have the date, the photo and probably a backup copy."],
+["The Spark","You are the reason the group chat wakes up. Energy first, plan second, somehow it works."],
+["The Calm Navigator","Storms bore you. You find the route, keep your head and get everyone home."],
+["The Wild Card","Predictable is a word other people use. Your best ideas arrive sideways and land perfectly."]];
+var QS=[
+["A free Saturday appears. You…",["Head somewhere new","Build or fix something","Organise the archive","Round up your favourite people"]],
+["Pick a door:",["The unmarked one","The one with a plan pinned to it","The one labelled with dates","The one with music behind it"]],
+["Your friends would say you are…",["First to volunteer","The one who finishes","The one who remembers","The one who livens it up"]],
+["Choose a snack for the road:",["Whatever the next village sells","Something you made yourself","The reliable classic","Something to share around"]],
+["A problem lands on the table. You…",["Try something bold","Break it into steps","Check what happened last time","Get everyone talking"]],
+["Pick a motto:",["Fortune favours the curious","Measure twice, cut once","Keep the receipts","Make it a story worth telling"]],
+["Your ideal workspace has…",["A window and a map","Tools in reach","Labelled shelves","People dropping by"]],
+["How likely are you to take the scenic route?",["Always","If it is well built","If it is documented","If the company is good"]]];
+function quizFor(n){var t=THEMES[((n%THEMES.length)+THEMES.length)%THEMES.length];
+ var qs=[];for(var i=0;i<6;i++){var q=QS[(n+i)%QS.length];qs.push({q:q[0],opts:q[1]});}
+ return {n:n,title:t[0],questions:qs};}
+function londonDate(){try{var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date());
+ var o={};parts.forEach(function(p){o[p.type]=p.value});var d=new Date(Date.UTC(+o.year,+o.month-1,+o.day));
+ if(+o.hour<9)d.setUTCDate(d.getUTCDate()-1); /* new quiz from 9am */
+ return d.toISOString().slice(0,10);}catch(e){return new Date().toISOString().slice(0,10);}}
+var KEY='cedwyn-daily-quiz-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var today=londonDate();
+var state=load()||{current:0,unlockedFor:today,attempts:[]};
+/* Daily only after answered: advance at most one quiz, only on a later morning than the answer. */
+(function(){var done=state.attempts.filter(function(a){return a.n===state.current&&!a.retake})[0];
+ if(done&&done.date<today&&state.unlockedFor<today){state.current+=1;state.unlockedFor=today;save(state);}})();
+var view={mode:'home',n:state.current,answers:[],retake:false};
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function resultFor(ans){var counts=[0,0,0,0,0,0];ans.forEach(function(a,i){counts[(a+i)%6]++;counts[a]++;});
+ var best=0;counts.forEach(function(c,i){if(c>counts[best])best=i});return best;}
+function attemptsFor(n){return state.attempts.filter(function(a){return a.n===n})}
+function archiveHtml(){
+ if(!state.attempts.length)return '<p>No quizzes in your archive yet — finish today\u2019s and it will live here.</p>';
+ var seen={},html='<h3 style="font-size:20px">Your archive</h3>';
+ state.attempts.slice().reverse().forEach(function(a){var q=quizFor(a.n);
+  html+='<details><summary>'+esc(q.title)+' — '+esc(TRAITS[a.result][0])+' · '+esc(a.date)+(a.retake?' · retake':'')+'</summary>';
+  q.questions.forEach(function(qu,i){html+='<p><strong>'+esc(qu.q)+'</strong><br>You picked: '+esc(qu.opts[a.answers[i]])+'</p>'});
+  html+='<p><strong>Result: '+esc(TRAITS[a.result][0])+'</strong> — '+esc(TRAITS[a.result][1])+'</p>';
+  html+='<button type="button" class="qbtn" data-retake="'+a.n+'">Retake this quiz</button></details>';});
+ return html;}
+function render(){
+ var q=quizFor(view.n),done=attemptsFor(state.current).filter(function(a){return !a.retake})[0];
+ if(view.mode==='play'){
+  var i=view.answers.length;
+  panel.innerHTML='<p class="qmeta">DAILY PERSONALITY QUIZ · '+(view.retake?'RETAKE':'TODAY')+'</p><h3>'+esc(q.title)+'</h3>'+
+   '<p>Question '+(i+1)+' of '+q.questions.length+'</p><div class="qprog"><i style="width:'+(i/q.questions.length*100)+'%"></i></div>'+
+   '<p style="font-size:19px"><strong>'+esc(q.questions[i].q)+'</strong></p>'+
+   q.questions[i].opts.map(function(o,j){return '<button type="button" class="qopt" data-opt="'+j+'">'+'ABCD'[j]+'. '+esc(o)+'</button>'}).join('');
+ }else if(view.mode==='result'){
+  var a=view.last,q2=quizFor(a.n);
+  panel.innerHTML='<p class="qmeta">'+esc(q2.title.toUpperCase())+' · '+esc(a.date)+(a.retake?' · RETAKE':'')+'</p>'+
+   '<div class="qresult"><span>YOU ARE</span><strong>'+esc(TRAITS[a.result][0])+'</strong><p>'+esc(TRAITS[a.result][1])+'</p></div>'+
+   (a.retake?'<p>Retake saved beside your original — it does not change today\u2019s quiz.</p>':'<p>Saved to your archive. Your next quiz unlocks tomorrow morning.</p>')+
+   '<button type="button" class="qbtn" data-home="1">Back to today\u2019s quiz</button>'+archiveHtml();
+ }else{
+  var cq=quizFor(state.current);
+  panel.innerHTML='<p class="qmeta">DAILY PERSONALITY QUIZ · NEW EACH MORNING FROM 9AM</p><h3>'+esc(cq.title)+'</h3>'+
+   (done?'<div class="qresult"><span>TODAY YOU ARE</span><strong>'+esc(TRAITS[done.result][0])+'</strong><p>'+esc(TRAITS[done.result][1])+'</p></div><p>Done for today — your next quiz unlocks tomorrow morning. Retake any past quiz below any time.</p>'
+        :'<p>Six quick questions, no wrong answers, one result worth screenshotting.</p><button type="button" class="qbtn" data-start="1">Start today\u2019s quiz</button>')+
+   archiveHtml();
+ }
+ panel.querySelectorAll('[data-opt]').forEach(function(b){b.onclick=function(){view.answers.push(+b.getAttribute('data-opt'));
+   if(view.answers.length<quizFor(view.n).questions.length){render();return;}
+   var a={n:view.n,date:today,answers:view.answers.slice(),result:resultFor(view.answers),retake:!!view.retake};
+   state.attempts.push(a);save(state);view.last=a;view.mode='result';render();};});
+ panel.querySelectorAll('[data-start]').forEach(function(b){b.onclick=function(){view={mode:'play',n:state.current,answers:[],retake:false};render();}});
+ panel.querySelectorAll('[data-retake]').forEach(function(b){b.onclick=function(){view={mode:'play',n:+b.getAttribute('data-retake'),answers:[],retake:true};render();panel.scrollTop=0;}});
+ panel.querySelectorAll('[data-home]').forEach(function(b){b.onclick=function(){view={mode:'home',n:state.current,answers:[],retake:false};render();}});
+}
+function showQuiz(){
+ cabinet.classList.add('quiz-mode');panel.hidden=false;render();
+ var m=document.getElementById('marquee-title');if(m)m.textContent='DAILY QUIZ';
+ var h=document.getElementById('hud-game');if(h)h.textContent='DAILY QUIZ';
+ var st=document.getElementById('machine-status');if(st)st.textContent='QUIZ / FREE PLAY';
+ document.querySelectorAll('[data-game-select]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-game-select')==='daily-quiz'))});
+ var prof=document.getElementById('loaded-profile');if(prof)prof.textContent='PERSONALITY / DAILY';
+}
+function hideQuiz(){cabinet.classList.remove('quiz-mode');panel.hidden=true;}
+document.querySelectorAll('[data-game-select]').forEach(function(b){
+ b.addEventListener('click',function(){if(b.getAttribute('data-game-select')==='daily-quiz')showQuiz();else hideQuiz();},true);});
+document.querySelectorAll('[data-carousel]').forEach(function(b){b.onclick=function(){
+ var list=document.querySelector('.game-list');if(list)list.scrollBy({left:+b.getAttribute('data-carousel')*280,behavior:'smooth'});};});
+var loadBtn=document.getElementById('load-game');
+if(loadBtn)loadBtn.addEventListener('click',function(){
+ var sel=document.querySelector('[data-game-select][aria-pressed="true"]');
+ if(sel&&sel.getAttribute('data-game-select')==='daily-quiz'){showQuiz();cabinet.scrollIntoView({behavior:'smooth',block:'start'});}});
+if(new URLSearchParams(location.search).get('game')==='daily-quiz')showQuiz();
+})();
+</script>
 </body>
 </html>
