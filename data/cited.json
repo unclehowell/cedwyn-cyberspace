@@ -1,0 +1,13 @@
+{
+  "webapp": "cyberspace",
+  "route": "https://bucklerfamily.estate/cyberspace/",
+  "mirror": "https://unclehowell.github.io/cedwyn-cyberspace/",
+  "rule": "Only catalogue records cited on this page, grouped by the game whose theme they sit behind. The games are fictionalised; these records are the real ones and are not findings about gameplay. Daily Personality Quiz cites none.",
+  "games": {
+    "farm-attack": ["EV-0074"],
+    "hold-house": ["EV-0629", "EV-0107"],
+    "registry-rush": ["MR-0070"],
+    "courtroom-87": ["EV-0080"],
+    "daily-quiz": []
+  }
+}
