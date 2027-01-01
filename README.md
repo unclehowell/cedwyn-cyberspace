@@ -86,3 +86,16 @@ route. External browser check passed for footer `v1.1.0 · Updated 28
 Dec 2026`, five records, quiz, Farm Attack and absolute apex asset
 URLs. The "Fallback copy" banner shows only on `.github.io` hosts.
 Rollback: delete the preview Worker. See `agent.md` section 6.
+
+Owner feedback revision (1 Jan 2027): the top hero/strip and boxed cabinet
+framing are removed; each game fills the viewport below the shared
+bucklerfamily header. The carousel, control deck, touch pad and app
+menu/FX bar are hidden by default, appear on touch or mouse move,
+auto-hide after 4 seconds idle, and reappear on the next touch.
+Selecting a game closes the carousel; a GAMES button reopens it (also
+during play). The preview Worker `cedwyn-cyberspace-preview` was
+redeployed (deployment `c651f4be6941426bbe9fb993d0fe24e6`, pinned to code
+commit `376d228`). External check passed on desktop 1366x900 and touch
+mobile 390x844: full-window game, no horizontal overflow, shared
+header/footer/theme present, 4-second auto-hide timing, quiz and Farm
+Attack work. See `agent.md` section 6.

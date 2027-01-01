@@ -87,6 +87,16 @@ webapp has a github.io fallback mirror.
   404s are runtime shared scripts/tent icon and apex-side
   `/ghf-lang/fonts/...`. Rollback: delete the preview Worker. No merge,
   deploy or `gh-pages` sync.
+- Owner feedback revision (1 Jan 2027): top hero/strip and boxed cabinet
+  framing removed; the game fills the viewport below the shared
+  bucklerfamily header; carousel, control deck, touch pad and app
+  menu/FX bar hidden by default, appear on touch or mouse move, auto-hide
+  after 4 s idle, reappear on next touch; selecting a game closes the
+  carousel and GAMES reopens it. Preview Worker redeployed (deployment
+  `c651f4be6941426bbe9fb993d0fe24e6`, pinned to `376d228`). External
+  check passed on desktop 1366x900 and touch 390x844; shared
+  header/footer/theme present; no horizontal overflow; quiz and Farm
+  Attack work. No merge, deploy or `gh-pages` sync.
 - Mirror mobile check (1 Jan 2027): renders with the fallback banner,
   footer, five records, quiz and Farm Attack canvas; no horizontal
   overflow. The old 404s remain because PR #9 is not merged.

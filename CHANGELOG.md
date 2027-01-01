@@ -48,6 +48,22 @@ Versions use semantic versioning. Dates are UTC.
   Farm Attack and absolute apex asset URLs. The "Fallback copy" banner
   shows only on `.github.io` hosts. Rollback: delete the preview Worker.
   No merge, deploy or `gh-pages` sync.
+- Owner feedback revision (1 Jan 2027): the top hero block and
+  at-a-glance strip are removed, and the marquee, machine top/bottom,
+  bezel and boxed cabinet margins are hidden so the game canvas and
+  quiz fill the viewport below the shared bucklerfamily header. The
+  canvas backing size adapts to the stage.
+- The carousel, control deck, touch pad and app menu/FX bar now start
+  hidden. They appear on touch or mouse move, auto-hide 4 seconds after
+  the last interaction or selection, and reappear on the next touch.
+  Choosing a game closes the carousel; a new GAMES button reopens it,
+  including during play.
+- Preview Worker `cedwyn-cyberspace-preview` redeployed for the revision
+  (deployment `c651f4be6941426bbe9fb993d0fe24e6`, pinned to code commit
+  `376d228`). External check passed on desktop 1366x900 and touch
+  mobile 390x844: full-window game, no horizontal overflow, shared
+  header/footer/theme present, 4-second auto-hide timing, quiz and Farm
+  Attack work.
 
 ## [1.1.0] - 2026-12-28
 
