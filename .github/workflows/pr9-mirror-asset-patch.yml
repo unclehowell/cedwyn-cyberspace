@@ -1,5 +1,8 @@
 name: pr9-mirror-asset-patch
 on:
+  push:
+    paths:
+      - '.github/workflows/pr9-mirror-asset-patch.yml'
   workflow_dispatch:
 permissions:
   contents: write
@@ -12,7 +15,17 @@ jobs:
         with:
           ref: docs/mirror-status-changelog
           fetch-depth: 0
+      - name: Check current state
+        id: state
+        shell: bash
+        run: |
+          if [ "$(git hash-object index.html)" = "323beecbf4941f03187c02eaad117f6ac08b4edc" ]; then
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Apply mirror asset URLs
+        if: steps.state.outputs.needed == 'true'
         shell: bash
         run: |
           python3 - <<'PY'
@@ -39,6 +52,7 @@ jobs:
           p.write_text(s, encoding='utf-8')
           PY
       - name: Verify, commit and push
+        if: steps.state.outputs.needed == 'true'
         shell: bash
         run: |
           set -euo pipefail
