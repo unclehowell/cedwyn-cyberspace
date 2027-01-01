@@ -280,10 +280,50 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 #quiz-panel summary{cursor:pointer;font-weight:700}
 @media(max-width:570px){.game-list{grid-template-columns:none}.game-option{flex-basis:78vw}.selector-load{flex-wrap:wrap}.cabinet.quiz-mode .screen-wrap{min-height:600px}}
 </style>
+<style id="arcade-fullwindow">
+/* Owner feedback 1 Jan 2027: full-window game, no top slop or gap, auto-hiding controls. */
+.arcade-page{padding:0 0 35px;overflow:visible}
+.arcade-grid{position:relative;display:block;width:100%;max-width:none;height:calc(100dvh - var(--ghf-h,137px));min-height:300px;margin:0;overflow:hidden;background:#03050c}
+.bar{position:absolute;top:0;left:0;right:0;z-index:40;padding:8px 12px;background:linear-gradient(180deg,rgba(5,7,17,.94),rgba(5,7,17,.62));border-bottom:1px solid rgba(0,240,255,.32);box-shadow:none;transition:opacity .2s ease,transform .2s ease}
+.bar .logo{font-size:10px}
+.cabinet{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;border-radius:0;background:#03050c;box-shadow:none;overflow:hidden}
+.cabinet:before{display:none}
+.machine-top,.marquee,.machine-bottom{display:none!important}
+.bezel{position:absolute;inset:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.screen-wrap{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;box-shadow:none;background:#03050c}
+#game-canvas{width:100%;height:100%;image-rendering:auto}
+.screen-hud{font-size:9px;padding:10px 12px}
+.screen-overlay{padding:24px}
+.screen-overlay h3{font-size:clamp(24px,5vw,54px)}
+.screen-overlay p.copy{max-width:560px;font-size:15px}
+.screen-overlay .start{font-size:12px!important;padding:14px 20px}
+#quiz-panel{padding:clamp(18px,4vw,44px) clamp(18px,8vw,120px)}
+#quiz-panel>*{max-width:760px;margin-left:auto;margin-right:auto}
+.cabinet.quiz-mode .screen-wrap{aspect-ratio:auto;min-height:0;height:100%}
+.control-deck{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;width:min(760px,calc(100% - 20px));margin:0;padding:8px 12px;border:1px solid #344866;border-radius:14px;background:linear-gradient(160deg,rgba(15,20,40,.95),rgba(7,9,20,.97));box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .2s ease,transform .2s ease}
+.controls-copy{font-size:11px}
+.touch-pad{display:none!important;position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:31;gap:6px;padding:8px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
+body.has-touch .touch-pad{display:grid!important;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px)}
+.touch-pad button{border:1px solid #3a4c73;border-radius:8px;background:#10172b;color:var(--cy);font-size:18px;touch-action:none}
+.selector{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:min(52dvh,430px);overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
+.selector-head{padding:10px 14px 6px;gap:10px}
+.selector-head h2{font-size:15px}
+.selector-head p:last-child{display:none}
+.selector-head .kicker{margin:0}
+.game-carousel{padding:8px}
+.game-option{padding:10px 12px;min-height:0}
+.game-copy em{font-size:11px}
+.selector-load{padding:8px 12px}
+.game-instructions{padding-left:14px;padding-right:14px}
+.game-disclaimer{padding-left:14px;padding-right:14px}
+body.arcade .foot{padding-left:14px;padding-right:14px}
+/* controls hidden by default; appear on touch or mouse move; auto-hide after 4 s idle */
+body.ui-idle .bar,body.ui-idle .selector,body.ui-idle .control-deck,body.ui-idle .touch-pad{opacity:0;visibility:hidden;pointer-events:none}
+body.selector-picked .selector,body.play-mode:not(.games-open) .selector{opacity:0;visibility:hidden;pointer-events:none}
+</style>
 <script src="https://followers.bucklerfamily.estate/follow.js" data-src="apex/cyberspace/" data-mode="block" defer></script></head>
 <body class="arcade">
 <a class="skip" href="#top-level">Skip to the menu</a>
-<div class="bar"><button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open the menu">☰</button><a class="logo" href="/cyberspace/">Cedwyn·Net</a><span id="lang-slot"></span><button id="fx-btn" type="button" aria-pressed="true" title="Screen flicker and blinking on or off">FX ON</button></div>
 <div class="drawer" id="menu" role="dialog" aria-modal="true" aria-label="Menu"><div class="shade" data-close></div><nav>
 <button class="x" type="button" data-close aria-label="Close the menu">✕</button>
 <h2>ARCADE SELECT</h2>
@@ -295,13 +335,8 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 <li><button type="button" data-collapse>▲ Back to top</button></li>
 </ol></nav></div>
 <main id="top-level" class="arcade-page">
-<header class="arcade-hero">
-<p class="eyebrow">THE DIGITAL ESTATE / ARCADE SYSTEM 1987</p>
-<h1>ONLINE <span>ARCADE</span></h1>
-<p>The playable corner of the digital estate. Pick a cabinet, load a game, chase your best score.</p>
-<div class="estate-strip" aria-label="Arcade at a glance"><a href="#game-select"><strong>5</strong><span>games to play</span></a><a href="/cyberspace/?game=daily-quiz"><strong>1</strong><span>new quiz each morning</span></a><a href="#game-select"><strong id="best-count">0/4</strong><span>cabinets with your best score saved</span></a><a href="#real-records"><strong>5</strong><span>real records behind the games</span></a></div>
-</header>
 <div class="arcade-grid">
+<div class="bar"><button id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open the menu">☰</button><a class="logo" href="/cyberspace/">Cedwyn·Net</a><span id="lang-slot"></span><button id="fx-btn" type="button" aria-pressed="true" title="Screen flicker and blinking on or off">FX ON</button></div>
 <section class="cabinet" id="console" aria-label="Playable arcade cabinet">
 <div class="machine-top"><span>MODEL 87 · DIGITAL EDITION</span><span>FREE PLAY / NO COINS</span></div>
 <div class="marquee"><div class="marquee-kicker">CEDWYN·NET PRESENTS</div><h2 id="marquee-title">FARM ATTACK</h2><p>ONE PLAYER · INSERT IMAGINATION</p></div>
@@ -310,7 +345,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 <div class="screen-hud" aria-live="polite"><span id="hud-game">FARM ATTACK</span><span id="hud-score">SCORE 000000</span><span id="hud-time">TIME 75</span></div>
 <div class="screen-overlay" id="screen-overlay"><p class="screen-label">READY PLAYER ONE</p><h3 id="overlay-title">FARM ATTACK</h3><p class="copy" id="overlay-copy">Route the notice crew through the property. Collect a family marker, then escort it to the exit portal.</p><button class="start" id="btn-start" type="button">PRESS START</button></div>
 <div id="quiz-panel" hidden aria-live="polite"></div></div></div>
-<div class="control-deck"><div class="joystick-art" aria-hidden="true"></div><div class="controls-copy"><strong>CONTROLS / PLAYER 1</strong>On a phone, use the pad beneath the cabinet. Keyboard: arrows or WASD to move · SPACE for a shield · P to pause</div><div class="deck-buttons"><button class="deck-btn" id="btn-pause" type="button">PAUSE</button><button class="deck-btn" id="music-toggle" type="button" aria-pressed="true">♫ MUSIC ON · TAP</button></div></div>
+<div class="control-deck"><div class="joystick-art" aria-hidden="true"></div><div class="controls-copy"><strong>CONTROLS / PLAYER 1</strong>On a phone, use the pad beneath the cabinet. Keyboard: arrows or WASD to move · SPACE for a shield · P to pause</div><div class="deck-buttons"><button class="deck-btn" id="btn-games" type="button">GAMES</button><button class="deck-btn" id="btn-pause" type="button">PAUSE</button><button class="deck-btn" id="music-toggle" type="button" aria-pressed="true">♫ MUSIC ON · TAP</button></div></div>
 <div class="touch-pad" aria-label="Touch movement controls"><button type="button" data-dir="up" aria-label="Move up">▲</button><button type="button" data-dir="left" aria-label="Move left">◀</button><button type="button" data-dir="down" aria-label="Move down">▼</button><button type="button" data-dir="right" aria-label="Move right">▶</button></div>
 <div class="machine-bottom"><span>ARCADE OS 87</span><span id="machine-status">READY / SELECT GAME</span><span>FREE PLAY</span></div>
 </section>
@@ -379,7 +414,18 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
   function refreshBestCount(){var el=$("best-count");if(!el)return;var all=bestScores(),n=Object.keys(configs).filter(function(id){return all[id]>0;}).length;el.textContent=n+"/"+Object.keys(configs).length;}
   function recordBest(id,score){var all=bestScores(),prev=all[id]||0;if(score>prev){all[id]=score;try{localStorage.setItem(BEST_KEY,JSON.stringify(all));}catch(e){}refreshBestCount();return true;}return false;}
   function setGameUrl(id){try{var u=new URL(location.href);u.searchParams.set("game",id);history.replaceState(null,"",u);}catch(e){}}
-  for(var i=0;i<58;i++)stars.push({x:(i*97+41)%W,y:(i*53+11)%H,r:.5+(i%3)*.4,p:i*.91});
+  var stage=document.querySelector(".arcade-grid");
+  function fitCanvas(){
+    var sw=stage?stage.clientWidth:innerWidth,sh=stage?stage.clientHeight:(innerHeight-137);
+    if(!sw||!sh)return;
+    var dpr=Math.min(window.devicePixelRatio||1,2),nh=Math.max(220,Math.round(W*sh/sw));
+    if(nh!==H){H=nh;stars=[];for(var i=0;i<Math.max(58,Math.round(58*H/360));i++)stars.push({x:(i*97+41)%W,y:(i*53+11)%H,r:.5+(i%3)*.4,p:i*.91});}
+    canvas.width=Math.round(sw*dpr);canvas.height=Math.round(sh*dpr);
+    ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    if(state&&state.player){state.player.x=Math.max(20,Math.min(W-20,state.player.x));state.player.y=Math.max(32,Math.min(H-18,state.player.y));}
+  }
+  window.addEventListener("resize",fitCanvas);
+  if(window.ResizeObserver&&stage){try{new ResizeObserver(fitCanvas).observe(stage);}catch(e){}}
   function random(min,max){return min+Math.random()*(max-min);}
   function dist(a,b){var dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy);}
   function showOverlay(title,copy,label){overlayTitle.textContent=title;overlayCopy.textContent=copy;startBtn.textContent=label||"PRESS START";overlay.classList.remove("hidden");}
@@ -387,21 +433,22 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
     if(!configs[id])return;selected=id;var c=configs[id];
     Array.prototype.forEach.call(document.querySelectorAll("[data-game-select]"),function(b){var on=b.getAttribute("data-game-select")===id;b.setAttribute("aria-pressed",on?"true":"false");b.classList.toggle("selected",on);});
     marquee.textContent=c.name;hudGame.textContent=c.name;var best=bestScore(id);profileOut.textContent=c.genre+(best?" · BEST "+String(best).padStart(6,"0"):" · NO BEST SCORE YET");showOverlay(c.name,c.copy+(best?" Your best score here is "+best+".":""),"PRESS START");
-    status.textContent="READY / "+c.genre;if(updateUrl)setGameUrl(id);if(state.running){state.running=false;state.paused=false;}updateHud();
+    status.textContent="READY / "+c.genre;if(updateUrl)setGameUrl(id);if(state.running){state.running=false;state.paused=false;document.body.classList.remove("play-mode","games-open");}updateHud();
   }
   function spawnTargets(){
     state.targets=[];state.hazards=[];state.carried=null;state.done=0;var c=configs[selected],n=c.goal;
-    for(var i=0;i<n;i++){var x=c.kind==="attack"?random(108,235):random(45,595),y=c.kind==="attack"?random(135,208):random(68,315);state.targets.push({x:x,y:y,homeX:x,homeY:y,phase:random(0,7),type:"pickup"});}
+    for(var i=0;i<n;i++){var x=c.kind==="attack"?random(108,235):random(45,595),y=c.kind==="attack"?random(135,Math.max(140,Math.min(208,H-80))):random(68,Math.max(90,H-45));state.targets.push({x:x,y:y,homeX:x,homeY:y,phase:random(0,7),type:"pickup"});}
     var count=c.kind==="attack"?5:6;
-    for(var j=0;j<count;j++)state.hazards.push({x:random(70,590),y:random(60,320),vx:random(-75,75),vy:random(-55,55),phase:random(0,7)});
+    for(var j=0;j<count;j++)state.hazards.push({x:random(70,590),y:random(60,Math.max(88,H-40)),vx:random(-75,75),vy:random(-55,55),phase:random(0,7)});
   }
   function startGame(){
-    var c=configs[selected];state={running:true,paused:false,score:0,lives:3,time:c.time,player:{x:320,y:286},targets:[],hazards:[],carried:null,done:0,goal:c.goal,shield:0,invuln:0,won:false};
+    var c=configs[selected];state={running:true,paused:false,score:0,lives:3,time:c.time,player:{x:320,y:H-74},targets:[],hazards:[],carried:null,done:0,goal:c.goal,shield:0,invuln:0,won:false};
+    document.body.classList.add("play-mode");document.body.classList.remove("games-open");
     spawnTargets();overlay.classList.add("hidden");status.textContent="PLAYING / "+c.genre;startMusic();updateHud();last=performance.now();
   }
   function updateHud(){var c=configs[selected];hudScore.textContent="SCORE "+String(state.score||0).padStart(6,"0");hudTime.textContent="TIME "+String(Math.max(0,Math.ceil(state.time||c.time))).padStart(2,"0")+" · "+(state.lives==null?3:state.lives)+" ♥";}
   function finish(won){
-    state.running=false;state.paused=false;state.won=won;var c=configs[selected];status.textContent=won?"MISSION COMPLETE":"GAME OVER";
+    state.running=false;state.paused=false;state.won=won;document.body.classList.remove("play-mode");var c=configs[selected];status.textContent=won?"MISSION COMPLETE":"GAME OVER";
     var isBest=recordBest(selected,state.score),best=bestScore(selected);
     var bestLine=isBest?" New best score on this device.":(best?" Your best score here is "+best+".":"");
     showOverlay(won?"STAGE CLEAR":"GAME OVER",(won?("Score "+state.score+" · "+state.done+" / "+state.goal+" objective units complete."):("Score "+state.score+" · "+(selected==="farm-attack"?"The exit portal stays open. Try another run.":"The cabinet is ready for another run.")))+bestLine,won?"PLAY AGAIN":"TRY AGAIN");
@@ -419,14 +466,14 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
     }else{
       for(var k=state.targets.length-1;k>=0;k--){if(dist(p,state.targets[k])<18){state.targets.splice(k,1);state.done++;state.score+=100;if(state.done>=state.goal){updateHud();finish(true);return;}state.targets.push({x:random(45,595),y:random(65,320),homeX:0,homeY:0,phase:random(0,7),type:"pickup"});}}
     }
-    if(state.invuln<=0&&state.shield<=0){for(var j=0;j<state.hazards.length;j++){if(dist(p,state.hazards[j])<17){state.lives--;state.invuln=1.15;p.x=320;p.y=286;if(state.lives<=0){updateHud();finish(false);return;}break;}}}
+    if(state.invuln<=0&&state.shield<=0){for(var j=0;j<state.hazards.length;j++){if(dist(p,state.hazards[j])<17){state.lives--;state.invuln=1.15;p.x=320;p.y=H-74;if(state.lives<=0){updateHud();finish(false);return;}break;}}}
     if(state.time<=0){updateHud();finish(false);return;}updateHud();
   }
   function text(txt,x,y,size,color,align){ctx.font="700 "+size+"px Barlow,Arial,sans-serif";ctx.textAlign=align||"center";ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=8;ctx.fillText(txt,x,y);ctx.shadowBlur=0;}
   function drawGrid(t){
     var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#07091a");g.addColorStop(.55,"#080d20");g.addColorStop(1,"#03040c");ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     stars.forEach(function(s){ctx.globalAlpha=.25+.4*(.5+.5*Math.sin(t*.0009+s.p));ctx.fillStyle="#aefaff";ctx.fillRect(s.x,s.y,s.r,s.r);});ctx.globalAlpha=1;
-    var horizon=206,shift=(t*.018)%26;ctx.lineWidth=1;ctx.strokeStyle="rgba(0,240,255,.21)";
+    var horizon=Math.round(H*0.57),shift=(t*.018)%26;ctx.lineWidth=1;ctx.strokeStyle="rgba(0,240,255,.21)";
     for(var i=-13;i<=13;i++){ctx.beginPath();ctx.moveTo(W/2+i*5,horizon);ctx.lineTo(W/2+i*34,H);ctx.stroke();}
     for(var y=0;y<8;y++){var yy=horizon+Math.pow(y/7,1.7)*(H-horizon)+shift%16;ctx.beginPath();ctx.moveTo(0,yy);ctx.lineTo(W,yy);ctx.stroke();}
     var vg=ctx.createLinearGradient(0,horizon,0,H);vg.addColorStop(0,"rgba(255,61,219,0)");vg.addColorStop(1,"rgba(255,61,219,.09)");ctx.fillStyle=vg;ctx.fillRect(0,horizon,W,H-horizon);
@@ -455,12 +502,12 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
     if(state.shield>0){ctx.strokeStyle="#ffe94a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.stroke();}
     if(state.carried){ctx.strokeStyle="#ff3ddb";ctx.strokeRect(-11,-32,22,15);text("F",0,-21,9,"#ff3ddb");}ctx.restore();
   }
-  function draw(t){drawGrid(t);drawHouse(t);if(configs[selected].kind==="attack")drawExit();state.targets.forEach(function(o){drawPickup(o,t);});state.hazards.forEach(function(h){drawHazard(h,t);});if(state.running)drawPlayer(t);if(!state.running)text("FREE PLAY",W/2,286,10,"#4e6b96");if(state.paused){ctx.fillStyle="rgba(4,6,17,.8)";ctx.fillRect(0,0,W,H);text("PAUSED",W/2,H/2,24,"#00f0ff");}}
+  function draw(t){drawGrid(t);drawHouse(t);if(configs[selected].kind==="attack")drawExit();state.targets.forEach(function(o){drawPickup(o,t);});state.hazards.forEach(function(h){drawHazard(h,t);});if(state.running)drawPlayer(t);if(!state.running)text("FREE PLAY",W/2,H-74,10,"#4e6b96");if(state.paused){ctx.fillStyle="rgba(4,6,17,.8)";ctx.fillRect(0,0,W,H);text("PAUSED",W/2,H/2,24,"#00f0ff");}}
   function frame(now){var dt=Math.min(.035,(now-(last||now))/1000);last=now;if(state.running&&!state.paused)update(dt);draw(now);requestAnimationFrame(frame);}
   function action(){if(state.paused){state.paused=false;if(pauseBtn)pauseBtn.textContent="PAUSE";overlay.classList.add("hidden");return;}if(!state.running){startGame();return;}state.shield=.85;}
   startBtn.addEventListener("click",action);
-  if(loadBtn)loadBtn.addEventListener("click",function(){chooseGame(selected,true);var cabinet=$("console");if(cabinet)cabinet.scrollIntoView({behavior:"smooth",block:"start"});});
-  Array.prototype.forEach.call(document.querySelectorAll("[data-game-select]"),function(b){b.addEventListener("click",function(){chooseGame(b.getAttribute("data-game-select"),true);});b.addEventListener("dblclick",function(){chooseGame(b.getAttribute("data-game-select"),true);startGame();});});
+  if(loadBtn)loadBtn.addEventListener("click",function(){document.body.classList.add("selector-picked");document.body.classList.remove("games-open");chooseGame(selected,true);var cabinet=$("console");if(cabinet)cabinet.scrollIntoView({behavior:"smooth",block:"start"});});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-game-select]"),function(b){b.addEventListener("click",function(){document.body.classList.add("selector-picked");document.body.classList.remove("games-open");chooseGame(b.getAttribute("data-game-select"),true);});b.addEventListener("dblclick",function(){document.body.classList.add("selector-picked");document.body.classList.remove("games-open");chooseGame(b.getAttribute("data-game-select"),true);startGame();});});
   if(pauseBtn)pauseBtn.addEventListener("click",function(){if(!state.running){showOverlay(configs[selected].name,"Press start to begin this game.","PRESS START");return;}state.paused=!state.paused;pauseBtn.textContent=state.paused?"RESUME":"PAUSE";status.textContent=state.paused?"PAUSED":"PLAYING / "+configs[selected].genre;if(state.paused)showOverlay("PAUSED","Take a breath. Resume when ready.","RESUME");else overlay.classList.add("hidden");});
   document.addEventListener("keydown",function(e){
     if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"," "].indexOf(e.key)>=0&&!(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)))e.preventDefault();
@@ -489,7 +536,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
   window.addEventListener("pointerdown",function(e){if(e.target&&e.target.closest&&e.target.closest("#music-toggle"))return;startMusic();},{once:true});
   window.addEventListener("keydown",function(){startMusic();},{once:true});
   var wanted=new URLSearchParams(location.search).get("game");if(wanted&&configs[wanted])selected=wanted;
-  refreshBestCount();chooseGame(selected);musicLabel();startMusic();requestAnimationFrame(frame);
+  fitCanvas();refreshBestCount();chooseGame(selected);musicLabel();startMusic();requestAnimationFrame(frame);
 })();</script>
 <script>(function(){var d=document.querySelector(".drawer");if(!d)return;Array.prototype.forEach.call(d.querySelectorAll('a[href^="#"]'),function(a){a.addEventListener("click",function(){d.classList.remove("on");var b=document.getElementById("menu-btn");if(b)b.setAttribute("aria-expanded","false");});});})();</script>
 
@@ -637,6 +684,39 @@ fetch("data/slice.json").then(function(r){if(!r.ok)throw new Error(r.status);ret
   if(render(slice)){try{localStorage.setItem(KEY,JSON.stringify(slice));}catch(e){}}
 }).catch(function(){
   if(!cached)list.innerHTML="<li>The record list could not load just now. The games above still play; try the <a href=\"https://bucklerfamily.estate/catalogue/\">catalogue</a> for EV-0074, EV-0080, EV-0107, EV-0629 and MR-0070.</li>";
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+/* Full-window layout: measure the shared bucklerfamily header so the game fills the rest of the viewport. */
+function syncHeader(){var h=document.querySelector(".ghf-v2");var n=h?Math.round(h.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--ghf-h",n+"px");}
+syncHeader();window.addEventListener("resize",syncHeader);window.addEventListener("load",syncHeader);setTimeout(syncHeader,700);
+var hdr=document.querySelector(".ghf-v2");if(hdr&&window.ResizeObserver){try{new ResizeObserver(syncHeader).observe(hdr);}catch(e){}}
+/* Controls (bar, carousel, control deck, touch pad) start hidden; any touch or mouse move shows them;
+   they auto-hide 4 seconds after the last interaction or selection. */
+var body=document.body;
+if(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)body.classList.add("has-touch");
+var timer=null,held=0,hoverUI=false,focusUI=false;
+function uiTarget(t){return !!(t&&t.closest&&t.closest(".bar,.selector,.control-deck,.touch-pad"));}
+function arm(){clearTimeout(timer);timer=setTimeout(function(){if(held>0||hoverUI||focusUI){arm();return;}body.classList.add("ui-idle");},4000);}
+body.classList.add("ui-idle");
+window.addEventListener("pointerdown",function(e){body.classList.remove("ui-idle");if(e.pointerType==="touch"||e.pointerType==="pen")body.classList.add("has-touch");held++;clearTimeout(timer);},true);
+window.addEventListener("pointerup",function(e){if(held>0)held--;if(e.pointerType!=="mouse"){hoverUI=false;}arm();},true);
+window.addEventListener("pointercancel",function(e){if(held>0)held--;if(e.pointerType!=="mouse"){hoverUI=false;}arm();},true);
+window.addEventListener("pointermove",function(e){if(e.pointerType==="mouse")hoverUI=uiTarget(e.target);body.classList.remove("ui-idle");arm();},{passive:true});
+window.addEventListener("pointerover",function(e){if(e.pointerType==="mouse")hoverUI=uiTarget(e.target);},{passive:true});
+window.addEventListener("pointerout",function(e){if(e.pointerType==="mouse")hoverUI=!!(e.relatedTarget&&uiTarget(e.relatedTarget));},{passive:true});
+window.addEventListener("touchstart",function(){body.classList.add("has-touch");body.classList.remove("ui-idle");arm();},{passive:true});
+document.addEventListener("focusin",function(e){if(uiTarget(e.target)){focusUI=true;body.classList.remove("ui-idle");arm();}});
+document.addEventListener("focusout",function(e){if(uiTarget(e.target)){focusUI=false;arm();}});
+/* GAMES button opens the carousel during play; choosing a game closes it again. */
+document.addEventListener("click",function(e){
+  var g=e.target&&e.target.closest?e.target.closest("#btn-games"):null;
+  if(g){if(body.classList.contains("games-open")){body.classList.remove("games-open");body.classList.add("selector-picked");}else{body.classList.remove("ui-idle","selector-picked");body.classList.add("games-open");}arm();return;}
+  var a=e.target&&e.target.closest?e.target.closest('a[href="#game-select"]'):null;
+  if(a){body.classList.remove("ui-idle","selector-picked");body.classList.add("games-open");arm();}
 });
 })();
 </script>
