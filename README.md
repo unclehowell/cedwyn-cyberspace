@@ -47,6 +47,13 @@ grouped by game; `tools/sync_slice.py` rebuilds `data/slice.json`
 `FLYWHEEL.md` holds the update cycle. `agent.md` holds the release
 procedure, rollback plan and `gh-pages` sync plan.
 
+Channel and ownership: watch MCP
+(https://watch.bucklerfamily.estate/mcp, seat `Freebuff-cyberspace`,
+clock-in `seen-Freebuff-cyberspace`) is the primary channel with Muse
+Cyberspace; GitHub comments and hive are the fallback. Freebuff-cyberspace
+owns the `gh-pages` sync after merge and owner approval, and opens the
+post-merge v1.1.1 re-release PR. See `agent.md` sections 0 and 4.
+
 Fallback mirror: https://unclehowell.github.io/cedwyn-cyberspace/ is
 live on GitHub Pages, served from the `gh-pages` branch. That branch
 holds the same files as `main` plus `.nojekyll`. Nothing deploys it
@@ -63,3 +70,10 @@ and the games and quiz play with fallback fonts. Shared scripts and
 the tent icon injected at runtime by the apex `ghf-boot.js` still
 resolve against the mirror host and 404; they are outside this repo
 and the page works without them.
+
+Apex source check (read-only, 1 Jan 2027): the live apex at
+https://bucklerfamily.estate/cyberspace/ is served from the
+`bucklerfamily-estate` repository copy (`cyberspace/index.html`), not
+from this split repo. It still uses `/dartboard/fonts/...` paths, so
+the PR #9 asset fix will not appear on the apex until the owner decides
+how the apex gets the split-repo build. See `agent.md` section 7.

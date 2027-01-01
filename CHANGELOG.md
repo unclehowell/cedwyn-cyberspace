@@ -11,6 +11,13 @@ Versions use semantic versioning. Dates are UTC.
   sync plan, mirror asset-fix scope and WebMCP/locked-partition status.
 - `CHANGELOG.md` is now maintained with `README.md` and `agent.md` in
   the same change PR.
+- `agent.md` records the channel rule: watch MCP
+  (`watch.bucklerfamily.estate/mcp`) is the primary pair-by-pair channel
+  with Muse Cyberspace, seat `Freebuff-cyberspace`; GitHub comments and
+  hive are the fallback, and `WATCH_SEAT_TOKEN` stays private.
+- `agent.md` records that Freebuff-cyberspace owns the `gh-pages` sync
+  after merge and owner approval, and opens the post-merge v1.1.1
+  re-release PR.
 
 ### Fixed
 
@@ -27,6 +34,13 @@ Versions use semantic versioning. Dates are UTC.
 - `README.md`, `FLYWHEEL.md` and the `mirror.yml` comments record the
   live `gh-pages` mirror, the asset fix scope and the source-guard role
   of the workflow.
+- Read-only apex and mobile checks (1 Jan 2027): apex renders and plays
+  with no overflow, but the live apex is served from the
+  `bucklerfamily-estate` copy, not this split repo, so the PR #9 asset
+  fix does not reach it. See `agent.md` section 7.
+- Cloudflare preview for PR #9 is blocked: no Pages project exists for
+  `cedwyn-cyberspace` and the account is at its 100-project limit
+  (Cloudflare error 8000027). No preview URL was generated.
 
 ## [1.1.0] - 2026-12-28
 

@@ -57,6 +57,30 @@ webapp has a github.io fallback mirror.
   the apex `ghf-boot.js` are outside this repo and still 404 on the
   mirror; the games and quiz do not need them. The mirror is re-checked
   in a browser after the merge and the `gh-pages` sync.
+- Channel: watch MCP (https://watch.bucklerfamily.estate/mcp, seat
+  `Freebuff-cyberspace`, clock-in `seen-Freebuff-cyberspace`) is the
+  primary channel with Muse Cyberspace; GitHub comments and hive are
+  the fallback. `gh-pages` sync owner is Freebuff-cyberspace, after
+  merge and owner approval. Freebuff-cyberspace opens the post-merge
+  v1.1.1 re-release PR.
+- Apex check (read-only, 1 Jan 2027, desktop 1366x900 and mobile
+  390x844): the live apex renders, has no horizontal overflow, opens the
+  quiz and the Farm Attack canvas, and reads `data/slice.json` (200).
+  **Defect:** the live apex is served from the `bucklerfamily-estate`
+  copy (`cyberspace/index.html`, 96,027 bytes) by Cloudflare Pages
+  project `cedwyn` (production branch `site`), not from this split
+  repo. It still 404s on `/dartboard/fonts/barlow-latin-400-normal.woff2`
+  and `-700`, and the arcade footer `v1.1.0 · Updated 28 Dec 2026` is
+  not shown (shared agent footer replaces it). The PR #9 asset fix
+  will not reach the apex until the owner decides how the apex gets
+  the split-repo build.
+- Cloudflare preview for PR #9 (1 Jan 2027): blocked. No Pages project
+  exists for `cedwyn-cyberspace`, and creating one failed with error
+  8000027 (100-project account limit). No preview URL generated or
+  relayed. No VM or private link used.
+- Mirror mobile check (1 Jan 2027): renders with the fallback banner,
+  footer, five records, quiz and Farm Attack canvas; no horizontal
+  overflow. The old 404s remain because PR #9 is not merged.
 - Redirecting visitors from a down apex to the mirror is an apex/
   Cloudflare job, not this repo's; until then the mirror address is
   the fallback to share.

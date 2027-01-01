@@ -7,6 +7,14 @@ The owner is the final gate for merge, deploy, publish, email and payment.
 - Apex: https://bucklerfamily.estate/cyberspace/
 - Fallback mirror: https://unclehowell.github.io/cedwyn-cyberspace/ (GitHub Pages, `gh-pages` branch)
 - Released version: v1.1.0, 28 Dec 2026
+- Agent seat: Freebuff-cyberspace (paired with Muse Cyberspace)
+
+## 0. Channel and seat (owner correction, 1 Jan 2027)
+
+- watch MCP at https://watch.bucklerfamily.estate/mcp is the primary channel for Cyberspace. Work pair-by-pair with Muse Cyberspace there: clock in, accept or state incapable, and put questions, decisions, progress and preview links there. Never use Tab.
+- Clock-in label: `seen-Freebuff-cyberspace`. The seat token is delivered privately through hive/FAO as `WATCH_SEAT_TOKEN`. Never put it in a public page, a commit or chat.
+- Until `WATCH_SEAT_TOKEN` arrives, use the GitHub fallback: comment on PR #9 and state that the token is missing. GitHub issues/comments and hive are the fallback channels.
+- Watch read-only state 1 Jan 2027: no baton exists for `unclehowell/cedwyn-cyberspace@docs/mirror-status-changelog` or `@main` (turn `open`). No write was made on watch (no token).
 
 ## 1. Change flow (rigid)
 
@@ -17,7 +25,7 @@ The owner is the final gate for merge, deploy, publish, email and payment.
 5. **Cloudflare preview before deploy.** Give the owner a Cloudflare preview of the change before any deploy. Deploy only after the owner checks it.
 6. **Live only after both renders.** Do not call a URL live until the rendered page is checked on the apex and on the mirror.
 7. **Merge gate and auto-merge.** A draft PR stays draft until the owner approves. Auto-merge runs only after the PR is idle for 4 hours. Any new commit, comment or review resets the 4-hour clock. If the PR is not idle for 4 hours, it does not auto-merge.
-8. **Re-release after merge (+0.0.1).** After a merge, re-release with a patch bump of +0.0.1 using semantic versioning (current: v1.1.0 -> next re-release v1.1.1). The re-release includes the version in the page footer, a `CHANGELOG.md` entry, the `README.md` version line, a PR and a preview.
+8. **Re-release after merge (+0.0.1).** After a merge, re-release with a patch bump of +0.0.1 using semantic versioning (current: v1.1.0 -> next re-release v1.1.1). The re-release includes the version in the page footer, a `CHANGELOG.md` entry, the `README.md` version line, a PR and a preview. Freebuff-cyberspace opens the re-release PR after the merge; Muse does not.
 9. **Rollback in PR.** Any rollback goes through a PR. See section 3.
 
 ## 2. Version records
@@ -45,7 +53,7 @@ Express owner bypass is the only exception, and the instruction must be recorded
 
 - `gh-pages` serves the mirror and holds exactly the tree of `main` plus `.nojekyll`. Do not keep other differences.
 - Nothing syncs `gh-pages` automatically. `.github/workflows/mirror.yml` is a source guard only.
-- Sync is owner-gated. The owner names the sync owner through Muse. Only that owner runs the sync, after the owner approves the merge and the sync.
+- Sync owner: Freebuff-cyberspace (relayed by Muse, 1 Jan 2027). Freebuff-cyberspace runs the sync only after the PR #9 merge and the owner approves the sync.
 - Steps:
   1. Confirm the sync target: the `main` tip is the approved merge; no PR is open for the same change.
   2. Update `gh-pages` in one commit whose tree is `main` plus `.nojekyll` (add `.nojekyll` if missing).
@@ -71,13 +79,30 @@ Not in scope:
 
 The mirror is not re-checked live until after the PR #9 merge and the `gh-pages` sync. Re-check it in a browser then.
 
-## 6. WebMCP and locked partitions
+## 6. Cloudflare preview (PR #9)
+
+- SOP: present an externally rendered Cloudflare preview to the owner before any deploy. No VM or private link counts as a preview.
+- The owner approved generating/refreshing a Cloudflare preview for PR #9 under the SOP on 1 Jan 2027 (not merge, not deploy).
+- Attempted 1 Jan 2027 (UTC): no Cloudflare Pages project exists for `unclehowell/cedwyn-cyberspace` (404 for `cedwyn-cyberspace`, `cyberspace`, `cyberspace-preview`, `cedwyn-cyberspace-preview`, `cedwyn-cyberspace-pr9`, `cedwyn-cyber`, `cedwyn-arcade`, `cedwyn-online`, `arcade`, `digital-estate`). `CLOUDFLARE_CREATE_PAGES_PROJECT` for `cedwyn-cyberspace` failed with Cloudflare error `8000027`: project limit reached (100 projects).
+- Result: no Cloudflare preview URL was generated and none was relayed. No VM or private link was used or shared.
+- Decision needed: free a project slot / create `cedwyn-cyberspace` in Cloudflare Pages, name an existing preview project, or approve a direct-upload preview on an existing project.
+
+## 7. Apex and mobile read-only checks (1 Jan 2027, UTC)
+
+Cloud browser, no changes made. Desktop 1366x900 and mobile 390x844.
+
+- Apex `https://bucklerfamily.estate/cyberspace/`: renders on desktop and mobile, no horizontal overflow, `?game=daily-quiz` opens the quiz panel, `?game=farm-attack` shows the canvas, `data/slice.json` returns 200. No page errors. Observed 404s: `/dartboard/fonts/barlow-latin-400-normal.woff2`, `/dartboard/fonts/barlow-latin-700-normal.woff2`. Observed 403s: `/api/a`, `/api/v?p=%2Fcyberspace%2F`.
+- **Defect (apex source):** the live apex is not served from this split repo. It matches `unclehowell/bucklerfamily-estate` branch `site` (`cyberspace/index.html`, 96,027 bytes, `/dartboard/fonts/...` links), deployed by Cloudflare Pages project `cedwyn` (production branch `site`; latest deployment 1 Jan 2027 10:44 UTC, commit `1b98303`). It has older asset paths and does not carry the PR #9 `index.html` fix or the split repo's `/fonts/...` paths. The arcade footer line `v1.1.0 · Updated 28 Dec 2026` is not visible on apex; the shared agent footer replaces it. After PR #9 merge, the apex will still show the estate copy until the owner decides how the apex gets the split-repo build. No change made.
+- Mirror `https://unclehowell.github.io/cedwyn-cyberspace/`: renders on desktop and mobile, "Fallback copy" banner, footer `v1.1.0 · Updated 28 Dec 2026`, five records, quiz opens, Farm Attack canvas visible, no horizontal overflow. 404s unchanged: fonts, manifest, theme CSS, shared scripts/tent icon and apex-side `/ghf-lang/fonts/...`. The asset fix is not live because PR #9 is not merged.
+- Apex and mobile checks are read-only. Full gameplay was not played.
+
+## 8. WebMCP and locked partitions
 
 - No WebMCP, MCP or locked-partition references exist in this repo.
 - The Muse Chats API is not published yet. The WebMCP check is in scope only as a manifest, and only after the Muse Chats API is published. Adopt the API and WebMCP manifest together when they are published.
 - Until then, use the Muse messenger and do not add WebMCP code or a manifest.
 
-## 7. Editorial and safety rules
+## 9. Editorial and safety rules
 
 - Suspected, not alleged.
 - Keep Parcel A and Parcel B distinct.
@@ -85,12 +110,13 @@ The mirror is not re-checked live until after the PR #9 merge and the `gh-pages`
 - Never Proton. Never Tab.
 - Gameplay is fictionalised. The record slice is real catalogue data, not evidence for gameplay; keep the page disclaimer.
 
-## 8. Pre-merge checklist
+## 10. Pre-merge checklist
 
 - [ ] PR is the only open PR for this work; no parallel PR and no preview redeploy.
 - [ ] `CHANGELOG.md`, `README.md` and `agent.md` are updated in the same PR.
 - [ ] Version records agree (or an `[Unreleased]` entry is used).
 - [ ] Owner approval recorded; PR left draft until then.
-- [ ] Cloudflare preview given to the owner before any deploy.
+- [ ] Cloudflare preview generated and externally checked, then given to the owner before any deploy (blocked for PR #9: no Pages project; account at 100-project limit).
+- [ ] watch MCP clock-in and updates posted; GitHub fallback used if `WATCH_SEAT_TOKEN` is missing.
 - [ ] Render checks on apex and mirror before any URL is called live.
 - [ ] For PR #9: no merge, no `gh-pages` sync, no deploy until the owner approves.
