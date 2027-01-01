@@ -32,15 +32,26 @@ represent findings about the BP v Buckler case; the page says so.
 
 ## Version
 
-v1.1.0, 27 Dec 2026: Digital Estate naming reconciled, at-a-glance
+v1.1.0, 28 Dec 2026: Digital Estate naming reconciled, at-a-glance
 strip, best scores saved per cabinet, deep links for every game,
-touch-first controls wording, no-JavaScript games list.
+touch-first controls wording, no-JavaScript games list, daily
+personality quiz and game carousel. See `CHANGELOG.md` for details.
 
 ## Catalogue slice and fallback mirror
 
 `data/cited.json` lists the five catalogue records cited on the page,
 grouped by game; `tools/sync_slice.py` rebuilds `data/slice.json`
 (full payloads + checksums) from the central catalogue mirror.
-`FLYWHEEL.md` holds the update cycle. Fallback mirror:
-https://unclehowell.github.io/cedwyn-cyberspace/ (GitHub Pages,
-main/root; 404 until switched on in the publish bundle).
+`FLYWHEEL.md` holds the update cycle.
+
+Fallback mirror: https://unclehowell.github.io/cedwyn-cyberspace/ is
+live on GitHub Pages, served from the `gh-pages` branch. That branch
+holds the same files as `main` plus `.nojekyll`. Nothing deploys it
+automatically: when `main` changes, update `gh-pages` to match `main`
+plus `.nojekyll`, then check the mirror. `.github/workflows/mirror.yml`
+is only a split-repo source guard and does not deploy the mirror.
+
+Known mirror gap: root-relative font, icon, manifest and shared
+header/style links point at the apex host and return 404 on the
+mirror. The page shows its "Fallback copy" banner, loads the record
+slice, and the games and quiz play with fallback fonts.

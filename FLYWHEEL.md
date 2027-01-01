@@ -31,15 +31,25 @@ webapp has a github.io fallback mirror.
   the bundle if any cited ID is missing.
 
 ## Fallback mirror
-- https://unclehowell.github.io/cedwyn-cyberspace/ — checked 27 Dec
-  2026: 404, no fallback today. Repo root is the page, so GitHub
-  Pages from main/root serves it once switched on in the bundle.
+- https://unclehowell.github.io/cedwyn-cyberspace/ — live (HTTP 200,
+  checked 1 Jan 2027). GitHub Pages serves it from the `gh-pages`
+  branch, which holds the same files as `main` plus `.nojekyll`.
+- Update path: `.github/workflows/mirror.yml` is a source guard only.
+  It verifies the split manifest and does not deploy the mirror. When
+  `main` changes, update `gh-pages` to match `main` plus `.nojekyll`,
+  then load the mirror URL and confirm the footer version.
 - On the mirror the page shows a plain “Fallback copy” banner, games
   and quiz play from the same files, root-relative links are pointed
   at https://bucklerfamily.estate/ (quiz deep link stays local), and
   the record slice loads relative so it works on both addresses.
   Shared header/language scripts and fonts are apex-hosted and may be
   absent on the mirror; the arcade must still play without them.
+- Checked in a browser on the mirror, 1 Jan 2027: page renders, the
+  five records load from `data/slice.json`, `?game=daily-quiz` opens
+  the quiz, and Farm Attack starts. Root-relative font, icon, manifest
+  and shared theme/style links return 404 on the mirror; the games
+  play with fallback fonts. This asset gap is an open item in
+  `index.html`.
 - Redirecting visitors from a down apex to the mirror is an apex/
   Cloudflare job, not this repo's; until then the mirror address is
   the fallback to share.
