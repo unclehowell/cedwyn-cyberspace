@@ -111,3 +111,19 @@ started. The preview Worker `cedwyn-cyberspace-preview` was redeployed
 clear, a real click or tap starts the game, and controls still auto-hide
 after 4 seconds idle and reappear on the next touch. Rollback: delete
 the preview Worker. See `agent.md` section 6.
+
+Owner correction (1 Jan 2027, 21:06 GMT): no playable object may sit behind
+the controls, and no scroll is needed to reach the ship. The selector,
+touch pad and control deck now take their own space in the page flow, and
+the game box is a clear window between them with the HUD in its own row;
+the canvas is sized to that window, so the ship, targets, hazards, exit,
+start button and quiz panel can never be behind a control. Page scroll is
+locked while a game runs, and the old `scrollIntoView` calls were removed.
+On screens up to 570 px the LOAD row is hidden and the selector is one
+compact row. Preview Worker `cedwyn-cyberspace-preview` was redeployed
+(deployment `7e36cb35cfce42d69603e31e7bbef28c`, pinned to code commit
+`8a54ef9`). External check passed on desktop 1366x900 and touch mobile
+390x844 and 375x667 for all five games: nothing hidden behind controls,
+no page scroll, real start and play on each game, shared
+header/footer/theme present. Rollback: delete the preview Worker. See
+`agent.md` section 6.

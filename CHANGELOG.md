@@ -31,6 +31,20 @@ Versions use semantic versioning. Dates are UTC.
 
 ### Fixed
 
+- Playable objects hidden behind the controls; no vehicle scroll (owner
+  correction, 1 Jan 2027, 21:06 GMT): the selector, touch pad and control
+  deck now take their own space in the page flow, and the game box is a
+  clear window between them with the HUD in its own row. The canvas is
+  sized to that window, so the ship, targets, hazards, exit, start button
+  and quiz panel are never behind a control. Page scroll is locked while
+  a game runs and the old `scrollIntoView` calls are removed; on screens
+  up to 570 px the LOAD row is hidden and the selector is one compact row.
+  Verified externally on desktop 1366x900 and touch 390x844 and 375x667:
+  all five games start and play, no page scroll, no overlap between the
+  game box and the selector, pad or deck. Preview Worker
+  `cedwyn-cyberspace-preview` redeployed (deployment
+  `7e36cb35cfce42d69603e31e7bbef28c`, pinned to code commit `8a54ef9`).
+  Rollback: delete the preview Worker.
 - Game start button blocked or covered by controls (owner correction, 1 Jan
   2027, 20:03 GMT): the selector is now a minimal strip at the top of the
   stage, and the start overlay keeps PRESS START in a clear band between

@@ -107,6 +107,15 @@ webapp has a github.io fallback mirror.
   375x667: shared header/footer/theme present, a real click or tap
   starts the game, 4 s auto-hide and reappear pass. Rollback: delete the
   preview Worker. No merge, deploy or `gh-pages` sync.
+- Owner correction (1 Jan 2027, 21:06 GMT): nothing behind the controls,
+  no vehicle scroll. Selector, touch pad and control deck take their own
+  space; the game box is a clear window between them (HUD in its own
+  row), the canvas is sized to it, and page scroll is locked while a game
+  runs. All five games start and play externally on desktop 1366x900 and
+  touch 390x844 and 375x667; no object behind a control, no page scroll.
+  Preview Worker redeployed (deployment
+  `7e36cb35cfce42d69603e31e7bbef28c`, pinned to `8a54ef9`). Rollback:
+  delete the preview Worker. No merge, deploy or `gh-pages` sync.
 - Mirror mobile check (1 Jan 2027): renders with the fallback banner,
   footer, five records, quiz and Farm Attack canvas; no horizontal
   overflow. The old 404s remain because PR #9 is not merged.
