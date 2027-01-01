@@ -13,18 +13,18 @@ jobs:
         run: |
           echo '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' | base64 -d | gunzip > /tmp/payload.txt
           python3 - <<'PY'
-import json,os,urllib.request,base64,gzip
-payload=open('/tmp/payload.txt').read()
-p6,newpara=payload.split('\n<<<PARA>>>\n',1)
-api='https://api.github.com/repos/unclehowell/cedwyn-cyberspace/pulls/9'
-def call(method,data=None):
-    req=urllib.request.Request(api,data=json.dumps(data).encode() if data is not None else None,method=method,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
-    return json.load(urllib.request.urlopen(req))
-d=call('GET')
-b=d['body']
-old=[p for p in b.split('\n\n') if p.startswith('Latest commit on the branch')][0]
-assert old in b and '## Pass 5' in b
-b=b.replace(old,newpara).replace('## Pass 5 —',p6+'## Pass 5 —',1)
-r=call('PATCH',{'body':b})
-print(r['number'], 'Pass 6' in r['body'], len(r['body']))
-PY
+          import json,os,urllib.request
+          payload=open('/tmp/payload.txt').read()
+          p6,newpara=payload.split('\n<<<PARA>>>\n',1)
+          api='https://api.github.com/repos/unclehowell/cedwyn-cyberspace/pulls/9'
+          def call(method,data=None):
+              req=urllib.request.Request(api,data=json.dumps(data).encode() if data is not None else None,method=method,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'})
+              return json.load(urllib.request.urlopen(req))
+          d=call('GET')
+          b=d['body']
+          old=[p for p in b.split('\n\n') if p.startswith('Latest commit on the branch')][0]
+          assert old in b and '## Pass 5' in b
+          b=b.replace(old,newpara).replace('## Pass 5 —',p6+'## Pass 5 —',1)
+          r=call('PATCH',{'body':b})
+          print(r['number'], 'Pass 6' in r['body'], len(r['body']))
+          PY
