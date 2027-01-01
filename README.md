@@ -77,3 +77,12 @@ https://bucklerfamily.estate/cyberspace/ is served from the
 from this split repo. It still uses `/dartboard/fonts/...` paths, so
 the PR #9 asset fix will not appear on the apex until the owner decides
 how the apex gets the split-repo build. See `agent.md` section 7.
+
+PR #9 preview (1 Jan 2027):
+https://cedwyn-cyberspace-preview.righteous.workers.dev/ is served by
+the separate preview Worker `cedwyn-cyberspace-preview` (direct upload,
+pinned to head `5be245c`), with no Pages project and no production
+route. External browser check passed for footer `v1.1.0 · Updated 28
+Dec 2026`, five records, quiz, Farm Attack and absolute apex asset
+URLs. The "Fallback copy" banner shows only on `.github.io` hosts.
+Rollback: delete the preview Worker. See `agent.md` section 6.

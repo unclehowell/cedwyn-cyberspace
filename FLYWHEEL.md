@@ -74,10 +74,19 @@ webapp has a github.io fallback mirror.
   not shown (shared agent footer replaces it). The PR #9 asset fix
   will not reach the apex until the owner decides how the apex gets
   the split-repo build.
-- Cloudflare preview for PR #9 (1 Jan 2027): blocked. No Pages project
-  exists for `cedwyn-cyberspace`, and creating one failed with error
-  8000027 (100-project account limit). No preview URL generated or
-  relayed. No VM or private link used.
+- Cloudflare preview for PR #9 (1 Jan 2027): the Pages path stayed
+  blocked (no project; account at 100-project limit, error 8000027).
+  The approved path is the separate preview Worker
+  `cedwyn-cyberspace-preview`, direct upload pinned to PR #9 head
+  `5be245c`, at
+  https://cedwyn-cyberspace-preview.righteous.workers.dev/. No Pages
+  project and no production route. External browser check passed:
+  footer `v1.1.0 · Updated 28 Dec 2026`, five records, quiz, Farm
+  Attack, absolute apex assets, no horizontal overflow on desktop or
+  mobile. The fallback banner shows only on `.github.io` hosts. Known
+  404s are runtime shared scripts/tent icon and apex-side
+  `/ghf-lang/fonts/...`. Rollback: delete the preview Worker. No merge,
+  deploy or `gh-pages` sync.
 - Mirror mobile check (1 Jan 2027): renders with the fallback banner,
   footer, five records, quiz and Farm Attack canvas; no horizontal
   overflow. The old 404s remain because PR #9 is not merged.

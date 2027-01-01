@@ -38,9 +38,16 @@ Versions use semantic versioning. Dates are UTC.
   with no overflow, but the live apex is served from the
   `bucklerfamily-estate` copy, not this split repo, so the PR #9 asset
   fix does not reach it. See `agent.md` section 7.
-- Cloudflare preview for PR #9 is blocked: no Pages project exists for
-  `cedwyn-cyberspace` and the account is at its 100-project limit
-  (Cloudflare error 8000027). No preview URL was generated.
+- Cloudflare preview for PR #9: the Pages path stayed blocked (no
+  project exists for `cedwyn-cyberspace`; account at its 100-project
+  limit, error 8000027). The approved path is a separate preview Worker,
+  `cedwyn-cyberspace-preview`, with direct upload pinned to PR #9 head
+  `5be245c`, at https://cedwyn-cyberspace-preview.righteous.workers.dev/.
+  No Pages project and no production route. External browser check
+  passed: footer `v1.1.0 · Updated 28 Dec 2026`, five records, quiz,
+  Farm Attack and absolute apex asset URLs. The "Fallback copy" banner
+  shows only on `.github.io` hosts. Rollback: delete the preview Worker.
+  No merge, deploy or `gh-pages` sync.
 
 ## [1.1.0] - 2026-12-28
 

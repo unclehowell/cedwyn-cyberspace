@@ -82,10 +82,21 @@ The mirror is not re-checked live until after the PR #9 merge and the `gh-pages`
 ## 6. Cloudflare preview (PR #9)
 
 - SOP: present an externally rendered Cloudflare preview to the owner before any deploy. No VM or private link counts as a preview.
-- The owner approved generating/refreshing a Cloudflare preview for PR #9 under the SOP on 1 Jan 2027 (not merge, not deploy).
-- Attempted 1 Jan 2027 (UTC): no Cloudflare Pages project exists for `unclehowell/cedwyn-cyberspace` (404 for `cedwyn-cyberspace`, `cyberspace`, `cyberspace-preview`, `cedwyn-cyberspace-preview`, `cedwyn-cyberspace-pr9`, `cedwyn-cyber`, `cedwyn-arcade`, `cedwyn-online`, `arcade`, `digital-estate`). `CLOUDFLARE_CREATE_PAGES_PROJECT` for `cedwyn-cyberspace` failed with Cloudflare error `8000027`: project limit reached (100 projects).
-- Result: no Cloudflare preview URL was generated and none was relayed. No VM or private link was used or shared.
-- Decision needed: free a project slot / create `cedwyn-cyberspace` in Cloudflare Pages, name an existing preview project, or approve a direct-upload preview on an existing project.
+- The Pages path was blocked on 1 Jan 2027: no Cloudflare Pages project exists for `unclehowell/cedwyn-cyberspace`, and `CLOUDFLARE_CREATE_PAGES_PROJECT` failed with error `8000027` (100-project account limit).
+- Path decided 1 Jan 2027 (Muse relay, owner approval): a separate preview Worker, `cedwyn-cyberspace-preview`, with direct upload of PR #9 head `5be245c428600f91cf5bbce2bec7bae89591570c`. No Pages project and no production route.
+- Preview URL: https://cedwyn-cyberspace-preview.righteous.workers.dev/
+- Worker (account `42a4a8d7bfb96321118ada213638d050`, compatibility date `2027-01-01`, deployment `7538ab0a154f4022a219d4f33224f11b`): serves the 11 files of PR #9 head `5be245c` from that repository commit, with `cache-control: no-store`, `x-robots-tag: noindex, nofollow` and `x-cedwyn-preview: PR9 5be245c`. It has no route on `bucklerfamily.estate`.
+- Rollback: delete the `cedwyn-cyberspace-preview` Worker. No Pages project, route, domain or other deployment is changed.
+- External browser check (cloud browser, 1 Jan 2027, UTC):
+  - Desktop 1366x900 and mobile 390x844: HTTP 200, renders with no horizontal overflow (`scrollWidth` 1351 at 1366; 375 at 390).
+  - Footer: `CEDWYN·NET ARCADE SYSTEM / FREE PLAY · v1.1.0 · Updated 28 Dec 2026`.
+  - Records: five items load from `data/slice.json` (EV-0074, EV-0080, EV-0107, EV-0629, MR-0070 sought).
+  - `?game=daily-quiz`: quiz panel opens; `DAILY PERSONALITY QUIZ` and `Start today’s quiz` show; marquee title `DAILY QUIZ`.
+  - `?game=farm-attack`: Farm Attack canvas is visible (640x360).
+  - Absolute asset URLs: 13 `https://bucklerfamily.estate/...` assets in the rendered page. The checked favicon, touch icons, manifest, four fonts and `ghf-theme.css` return HTTP 200. No root-relative page asset from the PR #9 fix remains.
+  - Fallback banner: not shown on the `workers.dev` host. The banner script in `index.html` runs only on `.github.io` hosts. It remains for the `gh-pages` mirror and is re-checked after sync.
+  - Known 404s on the preview: runtime shared scripts and tent icon (`/_cedwyn/scope.js`, `/_cedwyn/cw-graph.js`, `/_cedwyn/garden-banner.js`, `/_cedwyn/version-gate.js`, `/_cedwyn/landing-map-views.js`, `/nomenclature/wikilinks.js`, `/_cedwyn/ghf/brand/cedwyn-tent-icon-64.png`) and apex-side `/ghf-lang/fonts/barlow-latin-400/700-normal.woff2`. These are outside this repo and the page works without them. The Cloudflare Insights beacon CORS error is host-side.
+- This is a preview only: no merge, no deploy, no `gh-pages` sync. The URL is not called live.
 
 ## 7. Apex and mobile read-only checks (1 Jan 2027, UTC)
 
@@ -116,7 +127,7 @@ Cloud browser, no changes made. Desktop 1366x900 and mobile 390x844.
 - [ ] `CHANGELOG.md`, `README.md` and `agent.md` are updated in the same PR.
 - [ ] Version records agree (or an `[Unreleased]` entry is used).
 - [ ] Owner approval recorded; PR left draft until then.
-- [ ] Cloudflare preview generated and externally checked, then given to the owner before any deploy (blocked for PR #9: no Pages project; account at 100-project limit).
+- [ ] Cloudflare preview generated and externally checked, then given to the owner before any deploy (PR #9: `cedwyn-cyberspace-preview` Worker, https://cedwyn-cyberspace-preview.righteous.workers.dev/).
 - [ ] watch MCP clock-in and updates posted; GitHub fallback used if `WATCH_SEAT_TOKEN` is missing.
 - [ ] Render checks on apex and mirror before any URL is called live.
 - [ ] For PR #9: no merge, no `gh-pages` sync, no deploy until the owner approves.
