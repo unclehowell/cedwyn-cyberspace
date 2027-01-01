@@ -294,7 +294,8 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 #game-canvas{width:100%;height:100%;image-rendering:auto}
 .screen-hud{font-size:9px;padding:10px 12px}
 .screen-hud span{white-space:nowrap}
-.screen-overlay{padding:24px}
+.screen-overlay{padding:182px 24px calc(var(--deck-h,84px) + 20px)}
+body.has-touch .screen-overlay{padding-bottom:calc(var(--deck-h,84px) + var(--pad-h,100px) + 16px)}
 .screen-overlay h3{font-size:clamp(24px,5vw,54px)}
 .screen-overlay p.copy{max-width:560px;font-size:15px}
 .screen-overlay .start{font-size:12px!important;padding:14px 20px}
@@ -303,18 +304,42 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 .cabinet.quiz-mode .screen-wrap{aspect-ratio:auto;min-height:0;height:100%}
 .control-deck{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;width:min(760px,calc(100% - 20px));margin:0;padding:8px 12px;border:1px solid #344866;border-radius:14px;background:linear-gradient(160deg,rgba(15,20,40,.95),rgba(7,9,20,.97));box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .2s ease,transform .2s ease}
 .controls-copy{font-size:11px}
-.touch-pad{display:none!important;position:absolute;left:50%;bottom:calc(12px + var(--deck-h,84px) + 8px);transform:translateX(-50%);z-index:31;gap:6px;padding:8px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
-body.has-touch .touch-pad{display:grid!important;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px)}
+.touch-pad{display:none!important;position:absolute;left:50%;bottom:calc(12px + var(--deck-h,84px) + 8px);transform:translateX(-50%);z-index:31;gap:5px;padding:6px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
+body.has-touch .touch-pad{display:grid!important;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,40px)}
 .touch-pad button{border:1px solid #3a4c73;border-radius:8px;background:#10172b;color:var(--cy);font-size:18px;touch-action:none}
-.selector{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:min(52dvh,430px,calc(100dvh - var(--ghf-h,137px) - var(--deck-h,84px) - 210px));overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
-.selector-head{padding:10px 14px 6px;gap:10px}
-.selector-head h2{font-size:15px}
-.selector-head p:last-child{display:none}
-.selector-head .kicker{margin:0}
-.game-carousel{padding:8px}
-.game-option{padding:10px 12px;min-height:0}
-.game-copy em{font-size:11px}
-.selector-load{padding:8px 12px}
+.selector{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:132px;overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
+.selector-head{display:none}
+.game-carousel{padding:6px;gap:6px}
+.carousel-arrow{flex-basis:36px;font-size:20px}
+.game-list{padding:0 0 2px;gap:8px}
+.game-option{padding:8px 10px;min-height:0;grid-template-columns:24px minmax(0,1fr) 12px;gap:8px;align-items:center}
+.game-copy strong{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-copy small{margin:2px 0 0;font-size:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.game-copy em{display:none}
+.selector-load{padding:6px 8px;gap:8px}
+.selector-load .load-label{display:none}
+.selector-load output{margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.load-game{min-height:36px;padding:6px 10px}
+@media(max-width:570px){
+.selector{top:56px;max-height:128px}
+.carousel-arrow{display:none}
+.game-option{flex-basis:70vw;padding:7px 9px}
+.game-copy strong{font-size:12px}
+.selector-load output{display:none}
+.load-game{font-size:8px}
+.screen-overlay{padding:176px 14px calc(var(--deck-h,70px) + 16px);gap:6px}
+body.has-touch .screen-overlay{padding-bottom:calc(var(--deck-h,70px) + var(--pad-h,100px) + 12px)}
+.screen-overlay .screen-label{display:none}
+.screen-overlay h3{font-size:clamp(22px,7vw,32px)}
+.screen-overlay p.copy{font-size:12px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.screen-overlay .start{padding:11px 18px}
+.joystick-art{display:none}
+.control-deck{padding:6px 8px;gap:5px;flex-wrap:wrap;width:calc(100% - 16px);bottom:8px}
+.controls-copy{flex:1 1 100%;font-size:9px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck-buttons{width:100%;gap:5px;flex-wrap:nowrap}
+.deck-btn{min-height:36px;font-size:7px;padding:5px 4px;flex:1}
+.touch-pad{bottom:calc(8px + var(--deck-h,70px) + 6px)}
+}
 .game-instructions{padding-left:14px;padding-right:14px}
 .game-disclaimer{padding-left:14px;padding-right:14px}
 body.arcade .foot{padding-left:14px;padding-right:14px}
@@ -698,6 +723,9 @@ var hdr=document.querySelector(".ghf-v2");if(hdr&&window.ResizeObserver){try{new
 function syncDeck(){var d=document.querySelector(".control-deck");var n=d?Math.round(d.getBoundingClientRect().height):84;document.documentElement.style.setProperty("--deck-h",n+"px");}
 syncDeck();window.addEventListener("resize",syncDeck);window.addEventListener("load",syncDeck);setTimeout(syncDeck,700);
 var deckEl=document.querySelector(".control-deck");if(deckEl&&window.ResizeObserver){try{new ResizeObserver(syncDeck).observe(deckEl);}catch(e){}}
+function syncPad(){var p=document.querySelector(".touch-pad");var r=p?p.getBoundingClientRect():null;var n=r&&r.height?Math.round(r.height):100;document.documentElement.style.setProperty("--pad-h",n+"px");}
+syncPad();window.addEventListener("resize",syncPad);window.addEventListener("load",syncPad);setTimeout(syncPad,700);
+var padEl=document.querySelector(".touch-pad");if(padEl&&window.ResizeObserver){try{new ResizeObserver(syncPad).observe(padEl);}catch(e){}}
 /* Controls (bar, carousel, control deck, touch pad) start hidden; any touch or mouse move shows them;
    they auto-hide 4 seconds after the last interaction or selection. */
 var body=document.body;
