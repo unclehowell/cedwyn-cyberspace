@@ -1,0 +1,21 @@
+name: Temp PR9 UI fix 3
+on:
+  push:
+    branches: [docs/mirror-status-changelog]
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: "!contains(github.event.head_commit.message, 'selector fit above touch pad')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply index.html fix 3
+        run: |
+          echo 'H4sICHf0N2sCA3ByOS11aS1maXgzLnBhdGNoAM1Uy47bIBTd5yuookqJbFI/88CbfEa3GBMbjQ0IyGus/HsvdiaTZFKpXVTqyvhyn+fcA8YY0R9CVvy0aFzXToIgQOW9YbtFONmk4RIF/rNC2+0ELSwznEt8NFT3WlnhhJKElla1e8cLIS13JCqOonINiaPoe9FwUTduPFOrOXPYUIgidO9UUSpTcQMRpTph29BKHYlUkhclZW+1UXtZkWmURnnELhM0rWnHMaPyQG3/mxqiozXHhsMgRsh6KHP5bLzZV/1OSYeteOdko0+FplXlHeNIn1Cc6NNlEtx5I6up7I+NcBzDkXHoz09/l1MduGnpuf/IlGQ+yfM1atK7yqylnZ55zzA/HMMcDvMXMXrBlD73HT3hcd58CW0Wn3ni3NfyXAFIQFKQRssPrpzaswZDV30lrIZ0A7TfRKeVcVS64iuBLd85kgOMpXJOdYTRls08KChAB2pmGFecveEmXPuGwbiGT+EMlXanTEeGU0sd/znDkGZevONhpUgaFzXVZHkHOIR+8B9DAehAVGiaZtl6ubxewKpUYm9JnHnfz5UwdUlnq3ATJlG42CTXDsZZFJAk3BktEos4tTy8dXczAdClqs6Lhlo8gPQKq9qI6g4r/4sd77SfDjOAq5OWGK45dbM0zBMPxKOTUcebRxJmyyvFt1Ko3APIsn8BAs3YKn0CYf2IwTSO4lVSFtCKMmQkh53n97vhI8ZqlA3YeP4vE7ywvAUhKvNCwk5pkvvA2yr8Cbv5VfKdkLM49jsajqsDkkQYJWCYzwu/xletesc8qQ5NmKX+svAbv2tB/sO70FFTCzm8C1/24G+5Dv6/cW/eYAH/kby62YGw4nTllYVfyQ0yx2Pqf4cWuqEFvYMcHp9HyIi8hr2WveWLP2qS/vl1enbRpKXWYdaI9vFpukx+AezZ1yOXBgAA' | base64 -d | gunzip > /tmp/p.diff
+          git apply --whitespace=nowarn /tmp/p.diff
+          git config user.name "Freebuff"
+          git config user.email "freebuff@users.noreply.github.com"
+          git add index.html
+          git commit -m "fix: selector fit above touch pad and nowrap HUD — Freebuff"
+          git push
