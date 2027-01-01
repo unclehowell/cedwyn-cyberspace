@@ -293,6 +293,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 .screen-wrap{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;box-shadow:none;background:#03050c}
 #game-canvas{width:100%;height:100%;image-rendering:auto}
 .screen-hud{font-size:9px;padding:10px 12px}
+.screen-hud span{white-space:nowrap}
 .screen-overlay{padding:24px}
 .screen-overlay h3{font-size:clamp(24px,5vw,54px)}
 .screen-overlay p.copy{max-width:560px;font-size:15px}
@@ -305,7 +306,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 .touch-pad{display:none!important;position:absolute;left:50%;bottom:calc(12px + var(--deck-h,84px) + 8px);transform:translateX(-50%);z-index:31;gap:6px;padding:8px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
 body.has-touch .touch-pad{display:grid!important;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px)}
 .touch-pad button{border:1px solid #3a4c73;border-radius:8px;background:#10172b;color:var(--cy);font-size:18px;touch-action:none}
-.selector{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:min(52dvh,430px);overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
+.selector{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:min(52dvh,430px,calc(100dvh - var(--ghf-h,137px) - var(--deck-h,84px) - 210px));overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
 .selector-head{padding:10px 14px 6px;gap:10px}
 .selector-head h2{font-size:15px}
 .selector-head p:last-child{display:none}
