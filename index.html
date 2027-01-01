@@ -282,7 +282,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 </style>
 <style id="arcade-fullwindow">
 /* Owner feedback 1 Jan 2027: full-window game, no top slop or gap, auto-hiding controls. */
-.arcade-page{padding:0 0 35px;overflow:visible}
+.arcade-page{padding:0 0 35px;overflow:hidden}
 .arcade-grid{position:relative;display:block;width:100%;max-width:none;height:calc(100dvh - var(--ghf-h,137px));min-height:300px;margin:0;overflow:hidden;background:#03050c}
 .bar{position:absolute;top:0;left:0;right:0;z-index:40;padding:8px 12px;background:linear-gradient(180deg,rgba(5,7,17,.94),rgba(5,7,17,.62));border-bottom:1px solid rgba(0,240,255,.32);box-shadow:none;transition:opacity .2s ease,transform .2s ease}
 .bar .logo{font-size:10px}
@@ -302,7 +302,7 @@ body.arcade .foot .px{font:400 8px/1.8 var(--px);letter-spacing:.1em;color:var(-
 .cabinet.quiz-mode .screen-wrap{aspect-ratio:auto;min-height:0;height:100%}
 .control-deck{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;width:min(760px,calc(100% - 20px));margin:0;padding:8px 12px;border:1px solid #344866;border-radius:14px;background:linear-gradient(160deg,rgba(15,20,40,.95),rgba(7,9,20,.97));box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .2s ease,transform .2s ease}
 .controls-copy{font-size:11px}
-.touch-pad{display:none!important;position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:31;gap:6px;padding:8px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
+.touch-pad{display:none!important;position:absolute;left:50%;bottom:calc(12px + var(--deck-h,84px) + 8px);transform:translateX(-50%);z-index:31;gap:6px;padding:8px;border:1px solid #344866;border-radius:14px;background:rgba(7,9,20,.92);transition:opacity .2s ease,transform .2s ease}
 body.has-touch .touch-pad{display:grid!important;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,46px)}
 .touch-pad button{border:1px solid #3a4c73;border-radius:8px;background:#10172b;color:var(--cy);font-size:18px;touch-action:none}
 .selector{position:absolute;top:58px;left:50%;transform:translateX(-50%);z-index:35;width:min(1160px,calc(100% - 20px));max-height:min(52dvh,430px);overflow:auto;margin:0;border-radius:14px;transition:opacity .2s ease,transform .2s ease}
@@ -694,6 +694,9 @@ fetch("data/slice.json").then(function(r){if(!r.ok)throw new Error(r.status);ret
 function syncHeader(){var h=document.querySelector(".ghf-v2");var n=h?Math.round(h.getBoundingClientRect().height):0;document.documentElement.style.setProperty("--ghf-h",n+"px");}
 syncHeader();window.addEventListener("resize",syncHeader);window.addEventListener("load",syncHeader);setTimeout(syncHeader,700);
 var hdr=document.querySelector(".ghf-v2");if(hdr&&window.ResizeObserver){try{new ResizeObserver(syncHeader).observe(hdr);}catch(e){}}
+function syncDeck(){var d=document.querySelector(".control-deck");var n=d?Math.round(d.getBoundingClientRect().height):84;document.documentElement.style.setProperty("--deck-h",n+"px");}
+syncDeck();window.addEventListener("resize",syncDeck);window.addEventListener("load",syncDeck);setTimeout(syncDeck,700);
+var deckEl=document.querySelector(".control-deck");if(deckEl&&window.ResizeObserver){try{new ResizeObserver(syncDeck).observe(deckEl);}catch(e){}}
 /* Controls (bar, carousel, control deck, touch pad) start hidden; any touch or mouse move shows them;
    they auto-hide 4 seconds after the last interaction or selection. */
 var body=document.body;
