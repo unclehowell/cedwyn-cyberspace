@@ -3,6 +3,31 @@
 Notable changes to the Digital Estate arcade (`cedwyn-cyberspace`).
 Versions use semantic versioning. Dates are UTC.
 
+## [Unreleased]
+
+### Added
+
+- `agent.md`: release operating procedure, rollback plan, `gh-pages`
+  sync plan, mirror asset-fix scope and WebMCP/locked-partition status.
+- `CHANGELOG.md` is now maintained with `README.md` and `agent.md` in
+  the same change PR.
+
+### Fixed
+
+- Mirror asset paths in `index.html`: favicon, touch icon, web
+  manifest, Barlow and Press Start 2P font preload/`@font-face` URLs
+  and `ghf-theme.css` now use absolute
+  `https://bucklerfamily.estate/...` addresses, so they no longer 404
+  on the `gh-pages` mirror while the apex is reachable. Shared scripts
+  injected by the apex `ghf-boot.js` are out of scope and still 404 on
+  the mirror.
+
+### Changed
+
+- `README.md`, `FLYWHEEL.md` and the `mirror.yml` comments record the
+  live `gh-pages` mirror, the asset fix scope and the source-guard role
+  of the workflow.
+
 ## [1.1.0] - 2026-12-28
 
 ### Added

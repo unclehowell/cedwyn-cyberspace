@@ -36,13 +36,16 @@ v1.1.0, 28 Dec 2026: Digital Estate naming reconciled, at-a-glance
 strip, best scores saved per cabinet, deep links for every game,
 touch-first controls wording, no-JavaScript games list, daily
 personality quiz and game carousel. See `CHANGELOG.md` for details.
+Changes after 28 Dec 2026 stay under `[Unreleased]` in `CHANGELOG.md`
+until the next patch release.
 
 ## Catalogue slice and fallback mirror
 
 `data/cited.json` lists the five catalogue records cited on the page,
 grouped by game; `tools/sync_slice.py` rebuilds `data/slice.json`
 (full payloads + checksums) from the central catalogue mirror.
-`FLYWHEEL.md` holds the update cycle.
+`FLYWHEEL.md` holds the update cycle. `agent.md` holds the release
+procedure, rollback plan and `gh-pages` sync plan.
 
 Fallback mirror: https://unclehowell.github.io/cedwyn-cyberspace/ is
 live on GitHub Pages, served from the `gh-pages` branch. That branch
@@ -51,7 +54,12 @@ automatically: when `main` changes, update `gh-pages` to match `main`
 plus `.nojekyll`, then check the mirror. `.github/workflows/mirror.yml`
 is only a split-repo source guard and does not deploy the mirror.
 
-Known mirror gap: root-relative font, icon, manifest and shared
-header/style links point at the apex host and return 404 on the
-mirror. The page shows its "Fallback copy" banner, loads the record
-slice, and the games and quiz play with fallback fonts.
+Mirror assets: `index.html` points its favicon, touch icon, web
+manifest, Barlow and Press Start 2P fonts, and `ghf-theme.css` at
+absolute `https://bucklerfamily.estate/...` addresses, so they work on
+both hosts while the apex is reachable. If the apex is down, the
+mirror still shows its "Fallback copy" banner, loads the record slice,
+and the games and quiz play with fallback fonts. Shared scripts and
+the tent icon injected at runtime by the apex `ghf-boot.js` still
+resolve against the mirror host and 404; they are outside this repo
+and the page works without them.

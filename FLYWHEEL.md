@@ -37,7 +37,9 @@ webapp has a github.io fallback mirror.
 - Update path: `.github/workflows/mirror.yml` is a source guard only.
   It verifies the split manifest and does not deploy the mirror. When
   `main` changes, update `gh-pages` to match `main` plus `.nojekyll`,
-  then load the mirror URL and confirm the footer version.
+  then load the mirror URL and confirm the footer version. `agent.md`
+  holds the full sync plan and rollback plan; sync only after owner
+  approval.
 - On the mirror the page shows a plain “Fallback copy” banner, games
   and quiz play from the same files, root-relative links are pointed
   at https://bucklerfamily.estate/ (quiz deep link stays local), and
@@ -47,9 +49,14 @@ webapp has a github.io fallback mirror.
 - Checked in a browser on the mirror, 1 Jan 2027: page renders, the
   five records load from `data/slice.json`, `?game=daily-quiz` opens
   the quiz, and Farm Attack starts. Root-relative font, icon, manifest
-  and shared theme/style links return 404 on the mirror; the games
-  play with fallback fonts. This asset gap is an open item in
-  `index.html`.
+  and shared theme/style links returned 404 on the mirror; the games
+  played with fallback fonts.
+- Asset fix (PR #9): fonts, icons, web manifest and `ghf-theme.css` in
+  `index.html` now use absolute `https://bucklerfamily.estate/...`
+  addresses. Shared scripts and the tent icon injected at runtime by
+  the apex `ghf-boot.js` are outside this repo and still 404 on the
+  mirror; the games and quiz do not need them. The mirror is re-checked
+  in a browser after the merge and the `gh-pages` sync.
 - Redirecting visitors from a down apex to the mirror is an apex/
   Cloudflare job, not this repo's; until then the mirror address is
   the fallback to share.
