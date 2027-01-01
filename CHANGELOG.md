@@ -29,6 +29,19 @@ Versions use semantic versioning. Dates are UTC.
   injected by the apex `ghf-boot.js` are out of scope and still 404 on
   the mirror.
 
+### Fixed
+
+- Game start button blocked or covered by controls (owner correction, 1 Jan
+  2027, 20:03 GMT): the selector is now a minimal strip at the top of the
+  stage, and the start overlay keeps PRESS START in a clear band between
+  that strip and the lower controls (control deck, and touch pad on
+  touch). Touch pad rows are 40 px and the deck compacts on narrow
+  screens. Verified externally on desktop 1366x900 and touch mobile
+  390x844 and 375x667: the start button is clear and a real click or tap
+  starts the game. Preview Worker `cedwyn-cyberspace-preview` redeployed
+  (deployment `3fc5ac0e94f746fa90ce49eb72ebb38e`, pinned to code commit
+  `b14a866`). Rollback: delete the preview Worker.
+
 ### Changed
 
 - `README.md`, `FLYWHEEL.md` and the `mirror.yml` comments record the

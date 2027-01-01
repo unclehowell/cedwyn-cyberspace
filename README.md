@@ -99,3 +99,15 @@ commit `376d228`). External check passed on desktop 1366x900 and touch
 mobile 390x844: full-window game, no horizontal overflow, shared
 header/footer/theme present, 4-second auto-hide timing, quiz and Farm
 Attack work. See `agent.md` section 6.
+
+Owner correction (1 Jan 2027, 20:03 GMT): the game selector is a minimal
+strip at the top of the stage, and PRESS START sits in a clear band
+between that strip and the lower controls (control deck, plus touch pad
+on touch), so the start button is never covered and a game can be
+started. The preview Worker `cedwyn-cyberspace-preview` was redeployed
+(deployment `3fc5ac0e94f746fa90ce49eb72ebb38e`, pinned to code commit
+`b14a866`). External check passed on desktop 1366x900 and touch mobile
+390x844 and 375x667: shared header/footer/theme present, start button
+clear, a real click or tap starts the game, and controls still auto-hide
+after 4 seconds idle and reappear on the next touch. Rollback: delete
+the preview Worker. See `agent.md` section 6.

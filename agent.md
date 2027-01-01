@@ -112,6 +112,21 @@ Owner feedback on the preview URL: remove the top slop/gap, make each game fill 
 - The app `#menu-btn` is given `ghf-v2-gone` by the shared `ghf-boot.js`; the shared header menu covers navigation. Known 404s are unchanged (shared runtime scripts/tent icon and apex-side `/ghf-lang/fonts/...`). The fallback banner still shows only on `.github.io` hosts.
 - `CHANGELOG.md`, `README.md`, `FLYWHEEL.md` and this section record the change in PR #9. PR stays draft/open for owner approval.
 
+### Owner correction: start button reachable (1 Jan 2027, 20:03 GMT)
+
+Owner feedback on the same preview URL: a game could not be started. Fix in PR #9 only, on the same preview Worker; no merge, deploy or `gh-pages` sync.
+
+- `index.html`: the game selector is now a minimal strip at the top of the stage (`.selector` top 60 px desktop / 56 px mobile, max-height 132/128 px, selector heading hidden, compact cards with descriptions hidden, compact LOAD row). The control deck stays at the bottom of the screen and, on touch, the touch pad sits above it. The start overlay reserves the top strip and the lower controls with padding (`--deck-h`, `--pad-h`), so PRESS START sits in the clear band between them and is not covered by the selector, control deck or touch pad when controls are visible. The touch pad rows are 40 px and the deck compacts on narrow screens. `syncPad()` measures the touch pad into `--pad-h`.
+- Root cause seen on the old deployment (1 Jan 2027, UTC): on 375x667 the expanded selector reached y=400 and on 360x740 the touch pad covered the PRESS START centre, so taps hit a control; on 390x844 the selector bottom was 577 and the button was 558-606, so only the lower part of the button was clear.
+- Shared bucklerfamily gate kept: `ghf-theme.css`, the shared `ghf-v2` header (137 px), `footer.ghf-lf` and the arcade footer `v1.1.0 · Updated 28 Dec 2026` are present on desktop and mobile.
+- Preview Worker `cedwyn-cyberspace-preview` redeployed in place, deployment `3fc5ac0e94f746fa90ce49eb72ebb38e`, pinned to code commit `b14a8661766f7271453dc140dfddda2864886b7f` (`x-cedwyn-preview: PR9 b14a866`; served HTML sha256 `703ed364...` matches). Same URL, no route, no Pages project. Rollback stays: delete the Worker.
+- External cloud-browser check on the deployed preview (1 Jan 2027, UTC):
+  - Desktop 1366x900: HTTP 200; header 137 px; stage `y=137..900`; selector visible at `y=197..329` (132 px); PRESS START at `y=629..677`; control deck at `y=804..888`; `elementFromPoint` at the button centre is `btn-start`; a real mouse click starts Farm Attack (`arcade play-mode`, overlay hidden, `TIME 75` to `TIME 73`). Selecting Hold the House and starting also works; footer text and five records load; header/footer/theme present.
+  - Mobile/touch 390x844: selector `y=193..316`; PRESS START `y=514..556`; touch pad `y=651..750`; control deck `y=756..836`; `elementFromPoint` at the button centre is `btn-start`; a real tap at idle starts the game (`TIME 75` to `TIME 73`); tap to wake, select Farm Attack, then tap PRESS START also starts it; controls hide after 4 s idle and reappear on the next tap.
+  - Mobile/touch 375x667: selector `y=193..316`; PRESS START `y=425..467`; touch pad top `y=474`; control deck `y=579..659`; idle tap on the button starts the game (`TIME 75` to `TIME 73`); tap after selecting a game also starts it; 4 s auto-hide and reappear pass.
+  - Not checked on the deployed Worker: Android 360x740 was checked only against the same `index.html` through a local route override (start button clear, idle tap starts, `TIME 75` to `TIME 73`); full win/lose play and audio were not checked.
+- `CHANGELOG.md`, `README.md`, `FLYWHEEL.md` and this section record the correction in PR #9. PR stays draft/open for owner approval.
+
 ## 7. Apex and mobile read-only checks (1 Jan 2027, UTC)
 
 Cloud browser, no changes made. Desktop 1366x900 and mobile 390x844.

@@ -97,6 +97,16 @@ webapp has a github.io fallback mirror.
   check passed on desktop 1366x900 and touch 390x844; shared
   header/footer/theme present; no horizontal overflow; quiz and Farm
   Attack work. No merge, deploy or `gh-pages` sync.
+- Owner correction (1 Jan 2027, 20:03 GMT): start button reachable. The
+  game selector is a minimal strip at the top of the stage; PRESS START
+  sits in a clear band between it and the lower controls (control deck,
+  and touch pad above it on touch); touch pad rows are 40 px and the
+  deck compacts on narrow screens. Preview Worker redeployed
+  (deployment `3fc5ac0e94f746fa90ce49eb72ebb38e`, pinned to `b14a866`).
+  External check passed on desktop 1366x900 and touch 390x844 and
+  375x667: shared header/footer/theme present, a real click or tap
+  starts the game, 4 s auto-hide and reappear pass. Rollback: delete the
+  preview Worker. No merge, deploy or `gh-pages` sync.
 - Mirror mobile check (1 Jan 2027): renders with the fallback banner,
   footer, five records, quiz and Farm Attack canvas; no horizontal
   overflow. The old 404s remain because PR #9 is not merged.
