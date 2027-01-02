@@ -87,8 +87,8 @@ https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/
 - Exact snapshot: the same 11-file PR #9 preview Worker pinned to source commit `8a54ef9990e4ef239e5d870cbd05cac14a922aee`, with `x-cedwyn-preview: PR9 8a54ef9`.
 - External check via Cloudflare Browser Rendering returned HTTP 200, the expected page title, and the correct preview marker. `/data/slice.json` returned `webapp=cyberspace`, five records, and `missing=[]`.
 - The Worker has no bindings, custom domain, production route, or data-store attachment. It is a staging preview only; no apex/DNS or production service was moved.
-- The original primary-account preview is retained only as rollback until the new endpoint and release records have been reconciled. Do not use the old hostname for new review links.
-PR #9 preview (1 Jan 2027):
+- The original primary-account preview at `https://cedwyn-cyberspace-preview.righteous.workers.dev/` was deleted on 2 January 2027 after the secondary endpoint passed the external checks. The primary Worker inventory fell from 100 to 99; the secondary account now carries this isolated preview. The old URL below is historical and is no longer active. Use the `cedwyn-labs` URL above for review.
+Original PR #9 preview on the primary account (1 Jan 2027; retired 2 Jan 2027):
 https://cedwyn-cyberspace-preview.righteous.workers.dev/ is served by
 the separate preview Worker `cedwyn-cyberspace-preview` (direct upload,
 pinned to head `5be245c`), with no Pages project and no production
