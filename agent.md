@@ -88,12 +88,12 @@ The mirror is not re-checked live until after the PR #9 merge and the `gh-pages`
 - This is an exact replica of the existing 11-file preview, pinned to source commit `8a54ef9990e4ef239e5d870cbd05cac14a922aee`; `x-cedwyn-preview` is `PR9 8a54ef9`.
 - Externally verified through Cloudflare Browser Rendering: HTTP 200, expected page title and preview marker; `/data/slice.json` returns `webapp=cyberspace`, `count=5`, `missing=[]`.
 - New Worker has no bindings, custom domain or production route. No apex/DNS change or production traffic migration was made.
-- Original primary-account preview is retained only as rollback until references are updated and retirement is checked. Use the secondary URL for new PR #9 review links.
+- Original primary-account preview Worker was deleted on 2 January 2027 after the new endpoint passed external checks. The primary Worker list fell from 100 to 99. The old `righteous.workers.dev` URL is historical and no longer active; use the secondary URL for all PR #9 review links.
 
 - SOP: present an externally rendered Cloudflare preview to the owner before any deploy. No VM or private link counts as a preview.
 - The Pages path was blocked on 1 Jan 2027: no Cloudflare Pages project exists for `unclehowell/cedwyn-cyberspace`, and `CLOUDFLARE_CREATE_PAGES_PROJECT` failed with error `8000027` (100-project account limit).
 - Path decided 1 Jan 2027 (Muse relay, owner approval): a separate preview Worker, `cedwyn-cyberspace-preview`, with direct upload of PR #9 head `5be245c428600f91cf5bbce2bec7bae89591570c`. No Pages project and no production route.
-- Preview URL: https://cedwyn-cyberspace-preview.righteous.workers.dev/
+- Original primary-account preview URL (retired 2 Jan 2027): https://cedwyn-cyberspace-preview.righteous.workers.dev/
 - Worker (account `42a4a8d7bfb96321118ada213638d050`, compatibility date `2027-01-01`, deployment `7538ab0a154f4022a219d4f33224f11b`): serves the 11 files of PR #9 head `5be245c` from that repository commit, with `cache-control: no-store`, `x-robots-tag: noindex, nofollow` and `x-cedwyn-preview: PR9 5be245c`. It has no route on `bucklerfamily.estate`.
 - Rollback: delete the `cedwyn-cyberspace-preview` Worker. No Pages project, route, domain or other deployment is changed.
 - External browser check (cloud browser, 1 Jan 2027, UTC):
@@ -182,7 +182,7 @@ Cloud browser, no changes made. Desktop 1366x900 and mobile 390x844.
 - [ ] `CHANGELOG.md`, `README.md` and `agent.md` are updated in the same PR.
 - [ ] Version records agree (or an `[Unreleased]` entry is used).
 - [ ] Owner approval recorded; PR left draft until then.
-- [ ] Cloudflare preview generated and externally checked, then given to the owner before any deploy (PR #9: `cedwyn-cyberspace-preview` Worker, https://cedwyn-cyberspace-preview.righteous.workers.dev/).
+- [ ] Cloudflare preview generated and externally checked, then given to the owner before any deploy (PR #9: `cedwyn-cyberspace-preview` Worker, https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/).
 - [ ] watch MCP clock-in and updates posted; GitHub fallback used if `WATCH_SEAT_TOKEN` is missing.
 - [ ] Render checks on apex and mirror before any URL is called live.
 - [ ] For PR #9: no merge, no `gh-pages` sync, no deploy until the owner approves.
