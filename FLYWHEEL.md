@@ -31,15 +31,103 @@ webapp has a github.io fallback mirror.
   the bundle if any cited ID is missing.
 
 ## Fallback mirror
-- https://unclehowell.github.io/cedwyn-cyberspace/ — checked 27 Dec
-  2026: 404, no fallback today. Repo root is the page, so GitHub
-  Pages from main/root serves it once switched on in the bundle.
+
+### Current PR #9 preview — secondary account (2 January 2027)
+
+- Current endpoint: https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/
+- New account namespace: `cedwyn-labs.workers.dev`; Worker name remains `cedwyn-cyberspace-preview`.
+- Exact copy of the existing 11-file preview pinned to source commit `8a54ef9990e4ef239e5d870cbd05cac14a922aee`. It preserves the `PR9 8a54ef9` response marker and has no bindings or production route.
+- Verified by Cloudflare Browser Rendering from the primary account: root returned HTTP 200 with the correct Digital Estate page title and preview marker; `/data/slice.json` returned the five cited records with `missing=[]`.
+- The previous primary-account copy was deleted on 2 January 2027 after external verification of the secondary endpoint. The primary Workers list fell from 100 to 99. The `righteous.workers.dev` hostname is historical and no longer active; use the `cedwyn-labs` URL above.
+- This is a staging/preview separation, not a way to split identical production traffic or multiply Free-tier quotas. No live zone, DNS record, custom domain or production Worker has moved.
+- https://unclehowell.github.io/cedwyn-cyberspace/ — live (HTTP 200,
+  checked 1 Jan 2027). GitHub Pages serves it from the `gh-pages`
+  branch, which holds the same files as `main` plus `.nojekyll`.
+- Update path: `.github/workflows/mirror.yml` is a source guard only.
+  It verifies the split manifest and does not deploy the mirror. When
+  `main` changes, update `gh-pages` to match `main` plus `.nojekyll`,
+  then load the mirror URL and confirm the footer version. `agent.md`
+  holds the full sync plan and rollback plan; sync only after owner
+  approval.
 - On the mirror the page shows a plain “Fallback copy” banner, games
   and quiz play from the same files, root-relative links are pointed
   at https://bucklerfamily.estate/ (quiz deep link stays local), and
   the record slice loads relative so it works on both addresses.
   Shared header/language scripts and fonts are apex-hosted and may be
   absent on the mirror; the arcade must still play without them.
+- Checked in a browser on the mirror, 1 Jan 2027: page renders, the
+  five records load from `data/slice.json`, `?game=daily-quiz` opens
+  the quiz, and Farm Attack starts. Root-relative font, icon, manifest
+  and shared theme/style links returned 404 on the mirror; the games
+  played with fallback fonts.
+- Asset fix (PR #9): fonts, icons, web manifest and `ghf-theme.css` in
+  `index.html` now use absolute `https://bucklerfamily.estate/...`
+  addresses. Shared scripts and the tent icon injected at runtime by
+  the apex `ghf-boot.js` are outside this repo and still 404 on the
+  mirror; the games and quiz do not need them. The mirror is re-checked
+  in a browser after the merge and the `gh-pages` sync.
+- Channel: watch MCP (https://watch.bucklerfamily.estate/mcp, seat
+  `Freebuff-cyberspace`, clock-in `seen-Freebuff-cyberspace`) is the
+  primary channel with Muse Cyberspace; GitHub comments and hive are
+  the fallback. `gh-pages` sync owner is Freebuff-cyberspace, after
+  merge and owner approval. Freebuff-cyberspace opens the post-merge
+  v1.1.1 re-release PR.
+- Apex check (read-only, 1 Jan 2027, desktop 1366x900 and mobile
+  390x844): the live apex renders, has no horizontal overflow, opens the
+  quiz and the Farm Attack canvas, and reads `data/slice.json` (200).
+  **Defect:** the live apex is served from the `bucklerfamily-estate`
+  copy (`cyberspace/index.html`, 96,027 bytes) by Cloudflare Pages
+  project `cedwyn` (production branch `site`), not from this split
+  repo. It still 404s on `/dartboard/fonts/barlow-latin-400-normal.woff2`
+  and `-700`, and the arcade footer `v1.1.0 · Updated 28 Dec 2026` is
+  not shown (shared agent footer replaces it). The PR #9 asset fix
+  will not reach the apex until the owner decides how the apex gets
+  the split-repo build.
+- Original primary-account Cloudflare preview for PR #9 (1 Jan 2027; retired 2 Jan 2027): the Pages path stayed
+  blocked (no project; account at 100-project limit, error 8000027).
+  The approved path is the separate preview Worker
+  `cedwyn-cyberspace-preview`, direct upload pinned to PR #9 head
+  `5be245c`, at
+  https://cedwyn-cyberspace-preview.righteous.workers.dev/. No Pages
+  project and no production route. External browser check passed:
+  footer `v1.1.0 · Updated 28 Dec 2026`, five records, quiz, Farm
+  Attack, absolute apex assets, no horizontal overflow on desktop or
+  mobile. The fallback banner shows only on `.github.io` hosts. Known
+  404s are runtime shared scripts/tent icon and apex-side
+  `/ghf-lang/fonts/...`. Rollback: delete the preview Worker. No merge,
+  deploy or `gh-pages` sync.
+- Owner feedback revision (1 Jan 2027): top hero/strip and boxed cabinet
+  framing removed; the game fills the viewport below the shared
+  bucklerfamily header; carousel, control deck, touch pad and app
+  menu/FX bar hidden by default, appear on touch or mouse move, auto-hide
+  after 4 s idle, reappear on next touch; selecting a game closes the
+  carousel and GAMES reopens it. Preview Worker redeployed (deployment
+  `c651f4be6941426bbe9fb993d0fe24e6`, pinned to `376d228`). External
+  check passed on desktop 1366x900 and touch 390x844; shared
+  header/footer/theme present; no horizontal overflow; quiz and Farm
+  Attack work. No merge, deploy or `gh-pages` sync.
+- Owner correction (1 Jan 2027, 20:03 GMT): start button reachable. The
+  game selector is a minimal strip at the top of the stage; PRESS START
+  sits in a clear band between it and the lower controls (control deck,
+  and touch pad above it on touch); touch pad rows are 40 px and the
+  deck compacts on narrow screens. Preview Worker redeployed
+  (deployment `3fc5ac0e94f746fa90ce49eb72ebb38e`, pinned to `b14a866`).
+  External check passed on desktop 1366x900 and touch 390x844 and
+  375x667: shared header/footer/theme present, a real click or tap
+  starts the game, 4 s auto-hide and reappear pass. Rollback: delete the
+  preview Worker. No merge, deploy or `gh-pages` sync.
+- Owner correction (1 Jan 2027, 21:06 GMT): nothing behind the controls,
+  no vehicle scroll. Selector, touch pad and control deck take their own
+  space; the game box is a clear window between them (HUD in its own
+  row), the canvas is sized to it, and page scroll is locked while a game
+  runs. All five games start and play externally on desktop 1366x900 and
+  touch 390x844 and 375x667; no object behind a control, no page scroll.
+  Preview Worker redeployed (deployment
+  `7e36cb35cfce42d69603e31e7bbef28c`, pinned to `8a54ef9`). Rollback:
+  delete the preview Worker. No merge, deploy or `gh-pages` sync.
+- Mirror mobile check (1 Jan 2027): renders with the fallback banner,
+  footer, five records, quiz and Farm Attack canvas; no horizontal
+  overflow. The old 404s remain because PR #9 is not merged.
 - Redirecting visitors from a down apex to the mirror is an apex/
   Cloudflare job, not this repo's; until then the mirror address is
   the fallback to share.

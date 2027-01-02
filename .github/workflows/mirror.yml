@@ -1,3 +1,6 @@
+# Source guard only. This workflow does not deploy or update the fallback
+# mirror. GitHub Pages serves the mirror from the `gh-pages` branch (the
+# same files as main plus .nojekyll); update that branch when main changes.
 name: split-repo-source-guard
 'on':
   push:
@@ -21,5 +24,5 @@ jobs:
             "https://raw.githubusercontent.com/unclehowell/bucklerfamily-estate/main/split-repos.json" \
             -o /tmp/split-repos.json
           python3 -c 'import json,os; d=json.load(open("/tmp/split-repos.json")); xs=[x for x in d.get("apps",[]) if x.get("repo")==os.environ["EXPECTED_REPO"]]; assert len(xs)==1, "manifest entry missing or duplicated"; a=xs[0]; assert a.get("mode")=="split-repo" and a.get("deploy")=="repo", "manifest does not confirm dedicated-repo deployment"; print("Authoritative manifest confirms the dedicated repository as source of truth.")'
-      - name: Confirm no legacy mirror is needed
-        run: 'echo "No mirror: this app is deployed from its dedicated repository."'
+      - name: Confirm the mirror is served from gh-pages, not this workflow
+        run: 'echo "Source guard only: no legacy mirror job. The fallback mirror is served by GitHub Pages from the gh-pages branch."'
