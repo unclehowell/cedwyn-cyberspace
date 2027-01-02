@@ -31,6 +31,15 @@ webapp has a github.io fallback mirror.
   the bundle if any cited ID is missing.
 
 ## Fallback mirror
+
+### Current PR #9 preview — secondary account (2 January 2027)
+
+- Current endpoint: https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/
+- New account namespace: `cedwyn-labs.workers.dev`; Worker name remains `cedwyn-cyberspace-preview`.
+- Exact copy of the existing 11-file preview pinned to source commit `8a54ef9990e4ef239e5d870cbd05cac14a922aee`. It preserves the `PR9 8a54ef9` response marker and has no bindings or production route.
+- Verified by Cloudflare Browser Rendering from the primary account: root returned HTTP 200 with the correct Digital Estate page title and preview marker; `/data/slice.json` returned the five cited records with `missing=[]`.
+- The previous primary-account copy remains in place as rollback until the secondary endpoint and review references are fully reconciled. Do not use the old `righteous.workers.dev` hostname for new links.
+- This is a staging/preview separation, not a way to split identical production traffic or multiply Free-tier quotas. No live zone, DNS record, custom domain or production Worker has moved.
 - https://unclehowell.github.io/cedwyn-cyberspace/ — live (HTTP 200,
   checked 1 Jan 2027). GitHub Pages serves it from the `gh-pages`
   branch, which holds the same files as `main` plus `.nojekyll`.
