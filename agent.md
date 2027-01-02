@@ -81,6 +81,15 @@ The mirror is not re-checked live until after the PR #9 merge and the `gh-pages`
 
 ## 6. Cloudflare preview (PR #9)
 
+### Current endpoint — secondary account (2 January 2027)
+
+- Current PR #9 preview URL: https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/
+- Secondary account Workers namespace: `cedwyn-labs.workers.dev`; Worker: `cedwyn-cyberspace-preview`.
+- This is an exact replica of the existing 11-file preview, pinned to source commit `8a54ef9990e4ef239e5d870cbd05cac14a922aee`; `x-cedwyn-preview` is `PR9 8a54ef9`.
+- Externally verified through Cloudflare Browser Rendering: HTTP 200, expected page title and preview marker; `/data/slice.json` returns `webapp=cyberspace`, `count=5`, `missing=[]`.
+- New Worker has no bindings, custom domain or production route. No apex/DNS change or production traffic migration was made.
+- Original primary-account preview is retained only as rollback until references are updated and retirement is checked. Use the secondary URL for new PR #9 review links.
+
 - SOP: present an externally rendered Cloudflare preview to the owner before any deploy. No VM or private link counts as a preview.
 - The Pages path was blocked on 1 Jan 2027: no Cloudflare Pages project exists for `unclehowell/cedwyn-cyberspace`, and `CLOUDFLARE_CREATE_PAGES_PROJECT` failed with error `8000027` (100-project account limit).
 - Path decided 1 Jan 2027 (Muse relay, owner approval): a separate preview Worker, `cedwyn-cyberspace-preview`, with direct upload of PR #9 head `5be245c428600f91cf5bbce2bec7bae89591570c`. No Pages project and no production route.
