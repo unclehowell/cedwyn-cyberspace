@@ -13,8 +13,9 @@ Versions use semantic versioning. Dates are UTC.
   HTTP 200, the correct page title and `x-cedwyn-preview: PR9 8a54ef9`.
   `/data/slice.json` returns five records and `missing=[]`. This is an
   isolated preview only; the primary apex, DNS and production routes
-  are unchanged. The original primary-account preview remains rollback
-  until its retirement is confirmed.
+  are unchanged. The original primary-account preview was deleted after the replacement
+  passed external verification; the primary Worker list fell from 100 to
+  99, and the secondary account now holds the isolated preview.
 
 
 ### Added
@@ -77,7 +78,7 @@ Versions use semantic versioning. Dates are UTC.
   with no overflow, but the live apex is served from the
   `bucklerfamily-estate` copy, not this split repo, so the PR #9 asset
   fix does not reach it. See `agent.md` section 7.
-- Cloudflare preview for PR #9: the Pages path stayed blocked (no
+- Original primary-account Cloudflare preview for PR #9 (1 Jan 2027; retired 2 Jan 2027): the Pages path stayed blocked (no
   project exists for `cedwyn-cyberspace`; account at its 100-project
   limit, error 8000027). The approved path is a separate preview Worker,
   `cedwyn-cyberspace-preview`, with direct upload pinned to PR #9 head
