@@ -5,6 +5,18 @@ Versions use semantic versioning. Dates are UTC.
 
 ## [Unreleased]
 
+### Changed
+
+- PR #9 preview now has a verified secondary-account endpoint at
+  https://cedwyn-cyberspace-preview.cedwyn-labs.workers.dev/. It serves
+  the same snapshot pinned to `8a54ef9`; external browser check returned
+  HTTP 200, the correct page title and `x-cedwyn-preview: PR9 8a54ef9`.
+  `/data/slice.json` returns five records and `missing=[]`. This is an
+  isolated preview only; the primary apex, DNS and production routes
+  are unchanged. The original primary-account preview remains rollback
+  until its retirement is confirmed.
+
+
 ### Added
 
 - `agent.md`: release operating procedure, rollback plan, `gh-pages`
